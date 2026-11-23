@@ -16,7 +16,7 @@ interface FxSettingsState extends FxPrefs {
   set(p: Partial<FxPrefs>): void;
 }
 
-const KEY = 'squadwar:fx';
+const KEY = 'panzerwar:fx';
 
 function defaults(): FxPrefs {
   let reduced = false;

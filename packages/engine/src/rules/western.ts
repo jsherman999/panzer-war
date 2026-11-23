@@ -3,7 +3,7 @@
  * minefields, bunkers, roadblocks, rubble and fire, river landings with
  * reinforcements, snow, and Prep Fire digging and clearing work.
  */
-import { DIRECTIONS, directionTo, hexKey, hexsideKey, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, directionTo, hexKey, hexsideKey, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import { losFrom } from '../ctx';
 import { d6, roll2d6 } from '../rng';

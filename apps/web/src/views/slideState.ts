@@ -1,4 +1,4 @@
-import type { GameState } from '@squadwar/engine';
+import type { GameState } from '@panzerwar/engine';
 
 /**
  * What a group of sliding units draws while it moves: those units and the

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CAMPAIGN_RANKS, type SideId } from '@squadwar/engine';
+import { CAMPAIGN_RANKS, type SideId } from '@panzerwar/engine';
 import { loadCampaign, newCampaign, rankLabel, recordEntry, saveCampaign, scoreEntry, startEntry, victoryPoints, type CampaignFile } from '../game/campaign';
 import { allScenarios, customScenarios, scenarioById } from '../game/scenarios';
 import { useSession, type Controller } from '../game/session';

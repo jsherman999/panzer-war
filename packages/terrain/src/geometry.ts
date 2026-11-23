@@ -31,7 +31,7 @@ import {
   type HexKey,
   type Polygon,
   type Vec2,
-} from '@squadwar/hex';
+} from '@panzerwar/hex';
 import { roadDirections, type Building, type GameMap, type MapHex } from './map';
 import type { BuildingStyle } from './schema';
 

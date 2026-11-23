@@ -5,7 +5,7 @@
  */
 import type { SaveFile } from './session';
 
-const DB = 'squadwar';
+const DB = 'panzerwar';
 const STORE = 'games';
 
 export interface GameSummary {

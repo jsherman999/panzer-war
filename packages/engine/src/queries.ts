@@ -1,4 +1,4 @@
-import { DIRECTIONS, directionTo, hexDistance, hexKey, hexsideKey, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, directionTo, hexDistance, hexKey, hexsideKey, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
 import type { Ctx } from './ctx';
 import type { LeaderType, SquadType, UnitType, WeaponType } from './data';
 import type { GameState, SideId, Unit, Weapon } from './types';

@@ -3,7 +3,7 @@
  * and infantry anti-tank attacks. Every decision carries its reasons, like
  * the infantry bot's.
  */
-import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
 import {
   analyzeAntiTank,
   analyzeVehicleFire,
@@ -34,7 +34,7 @@ import {
   type GameState,
   type Vehicle,
   type VehicleFireRequest,
-} from '@squadwar/engine';
+} from '@panzerwar/engine';
 import { hexId, objectiveNear, pct, terrainNote, unitList, type Decision } from './explain';
 
 const legal = (ctx: Ctx, s: GameState, a: Action) => tryAction(ctx, s, a).ok;

@@ -1,6 +1,6 @@
 /** Counter faces drawn to canvas for the 3D standees (same idiom as the 2D counters). */
 import * as THREE from 'three';
-import { weaponType, type Ctx, type GameState, type Unit } from '@squadwar/engine';
+import { weaponType, type Ctx, type GameState, type Unit } from '@panzerwar/engine';
 import { FACE_COLORS as NATION, drawUnitFace, roundRect, shade } from '../board/counterFace';
 
 const cache = new Map<string, THREE.CanvasTexture>();

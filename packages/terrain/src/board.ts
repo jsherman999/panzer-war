@@ -1,4 +1,4 @@
-import { offsetToHex, type Hex } from '@squadwar/hex';
+import { offsetToHex, type Hex } from '@panzerwar/hex';
 
 /** Columns per board (A..GG); the first and last are half hexes. */
 export const BOARD_COLS = 33;

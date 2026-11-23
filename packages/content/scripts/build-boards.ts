@@ -1,12 +1,12 @@
 /**
- * Generates boards/*.json from the layouts below. Run: pnpm --filter @squadwar/content gen:boards
+ * Generates boards/*.json from the layouts below. Run: pnpm --filter @panzerwar/content gen:boards
  * The JSON is the canonical format; these layouts are the authoring source.
  */
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { mulberry32 } from '@squadwar/hex';
-import { parseBoard, lintBoard, localId } from '@squadwar/terrain';
+import { mulberry32 } from '@panzerwar/hex';
+import { parseBoard, lintBoard, localId } from '@panzerwar/terrain';
 import { buildBoard, neighborCell, type AsciiBoardSpec, type RoadSpec } from './ascii-board';
 import { route } from './road-route';
 

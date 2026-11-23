@@ -1,6 +1,6 @@
 /** Low-poly tanks, SP guns, halftracks, trucks, jeeps, guns, mortars and wrecks for the 3D landscape, turned to their facing. */
 import * as THREE from 'three';
-import type { Nation, VehicleType } from '@squadwar/engine';
+import type { Nation, VehicleType } from '@panzerwar/engine';
 import { facingAngle } from '../board/counters';
 
 const PAINT: Record<Nation, number> = { german: 0x6f7468, russian: 0x4f5a37, american: 0x5d6142 };

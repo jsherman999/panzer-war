@@ -1,4 +1,4 @@
-import { hexDistance, hexRound, hexToOffset, offsetToHex } from '@squadwar/hex';
+import { hexDistance, hexRound, hexToOffset, offsetToHex } from '@panzerwar/hex';
 
 export type Cell = { c: number; k: number };
 

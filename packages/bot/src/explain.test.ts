@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createGame, tryAction, type GameState } from '@squadwar/engine';
+import { createGame, tryAction, type GameState } from '@panzerwar/engine';
 import { decide } from './bot';
 import type { Rationale } from './explain';
 import { scenarioCtx } from './selfplay';

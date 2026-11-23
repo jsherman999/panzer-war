@@ -21,8 +21,8 @@ import {
   segmentInsideIntervals,
   type Polygon,
   type Vec2,
-} from '@squadwar/hex';
-import { mapGeometry, roadChains, type GameMap } from '@squadwar/terrain';
+} from '@panzerwar/hex';
+import { mapGeometry, roadChains, type GameMap } from '@panzerwar/terrain';
 
 import { HEX_PX, MAP } from './palette';
 

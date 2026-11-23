@@ -10,8 +10,8 @@ import {
   pointInPolygon,
   segmentInsideIntervals,
   type Vec2,
-} from '@squadwar/hex';
-import { mapGeometry, type GameMap } from '@squadwar/terrain';
+} from '@panzerwar/hex';
+import { mapGeometry, type GameMap } from '@panzerwar/terrain';
 import { buildingLevels, LEVEL, TREE_TOP, terrainHeight } from './heights';
 
 const col = (hex: number) => new THREE.Color(hex);

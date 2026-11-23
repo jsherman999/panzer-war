@@ -3,8 +3,8 @@
  * semantic zoom, named overlay layers and pointer events in hex terms.
  */
 import { Application, Container, Graphics, type FederatedPointerEvent } from 'pixi.js';
-import { hexKey, pixelToHex, type HexKey, type Vec2 } from '@squadwar/hex';
-import type { GameMap } from '@squadwar/terrain';
+import { hexKey, pixelToHex, type HexKey, type Vec2 } from '@panzerwar/hex';
+import type { GameMap } from '@panzerwar/terrain';
 import { paintBoard, type PaintedBoard } from './paint';
 import { HEX_PX, HOLD_MS } from './palette';
 

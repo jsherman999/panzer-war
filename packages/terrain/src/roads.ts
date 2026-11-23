@@ -4,7 +4,7 @@
  * smoothed with a Catmull-Rom spline, so a road along a hex row is straight
  * rather than zig-zag, and bends read naturally.
  */
-import { hexKey, hexToPixel, hexsideKey, hexsideMidpoint, mulberry32, neighbor, type HexKey, type Vec2 } from '@squadwar/hex';
+import { hexKey, hexToPixel, hexsideKey, hexsideMidpoint, mulberry32, neighbor, type HexKey, type Vec2 } from '@panzerwar/hex';
 import { roadDirections, type GameMap } from './map';
 
 export interface RoadChain {

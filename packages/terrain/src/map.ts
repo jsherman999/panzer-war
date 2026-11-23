@@ -11,7 +11,7 @@ import {
   type Hex,
   type HexKey,
   type HexsideKey,
-} from '@squadwar/hex';
+} from '@panzerwar/hex';
 import { BOARD_COLS, BOARD_ROWS, boardCells, cellToGlobal, isHalfCell, localId, parseLocalId, rotateCell } from './board';
 import type { BoardDef, BoardHexside, BuildingStyle, HexTerrain, MapLayout } from './schema';
 

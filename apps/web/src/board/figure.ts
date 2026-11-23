@@ -6,7 +6,7 @@
  * (helmet top at -9, boots at +9) and centred on x = 0. Limbs are thick
  * round-ended strokes; the head, helmet and boots are filled shapes.
  */
-import type { Nation } from '@squadwar/engine';
+import type { Nation } from '@panzerwar/engine';
 
 export type FigurePose = 'rifleman' | 'leader' | 'crew';
 type Pt = readonly [number, number];

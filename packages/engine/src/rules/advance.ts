@@ -1,5 +1,5 @@
 /** Advance Phase (§4.7, §5.73) and berserk charges (§18.42–18.43). */
-import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import {
   allUnits,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { rawBoards, rawRules, rawScenarios } from '@squadwar/content';
-import { parseBoard } from '@squadwar/terrain';
+import { rawBoards, rawRules, rawScenarios } from '@panzerwar/content';
+import { parseBoard } from '@panzerwar/terrain';
 import {
   CAMPAIGN_RANKS,
   addCampaignLeader,
@@ -15,7 +15,7 @@ import {
   scoreCampaignGame,
   type Action,
   type GameState,
-} from '@squadwar/engine';
+} from '@panzerwar/engine';
 import { chooseAction } from './bot';
 
 const data = parseRulesData(rawRules);

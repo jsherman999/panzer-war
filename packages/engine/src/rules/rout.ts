@@ -8,7 +8,7 @@
  *    stacking limits (§13.43–13.44, Q&A 13.44).
  * A unit that cannot reach any such hex is eliminated (§13.47).
  */
-import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import { losFrom } from '../ctx';
 import {

@@ -35,8 +35,8 @@ import {
   type HexKey,
   type HexsideKey,
   type Vec2,
-} from '@squadwar/hex';
-import { mapGeometry, type GameMap } from '@squadwar/terrain';
+} from '@panzerwar/hex';
+import { mapGeometry, type GameMap } from '@panzerwar/terrain';
 
 export type ObstacleKind = 'woods' | 'building' | 'hill' | 'wall' | 'hedge' | 'wheat';
 

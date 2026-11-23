@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { rawScenarios } from '@squadwar/content';
+import { rawScenarios } from '@panzerwar/content';
 import { scenarioCtx, selfPlay } from './selfplay';
 
 const GAMES = Number(process.env.SOAK_GAMES ?? 60);

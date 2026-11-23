@@ -4,7 +4,7 @@
  * malfunctions, immobilization, wrecks and crews. Numbers come from
  * content/rules/armor.json and vehicles.json.
  */
-import { DIRECTIONS, directionTo, dirVector, hexKey, hexsideKey, hexToPixel, neighbor, parseHexKey, type Direction, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, directionTo, dirVector, hexKey, hexsideKey, hexToPixel, neighbor, parseHexKey, type Direction, type HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import { losFrom } from '../ctx';
 import type { VehicleType } from '../data';

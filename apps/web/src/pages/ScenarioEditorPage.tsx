@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { parseHexKey, type HexKey } from '@squadwar/hex';
-import { createGame, makeCtx, parseScenario, stackingProblem, type Ctx, type GameState, type Nation, type Scenario } from '@squadwar/engine';
+import { parseHexKey, type HexKey } from '@panzerwar/hex';
+import { createGame, makeCtx, parseScenario, stackingProblem, type Ctx, type GameState, type Nation, type Scenario } from '@panzerwar/engine';
 import type { PointerInfo } from '../board/renderer';
 import { hexFill, hexOutline } from '../draw/pen';
 import { allBoards, mapFor } from '../content';
@@ -29,7 +29,7 @@ const COVER = ['woods', 'woodBuilding', 'stoneBuilding', 'brush', 'orchard'];
 
 function blank(): Draft {
   return parseScenario({
-    format: 'squadwar-scenario@1',
+    format: 'panzerwar-scenario@1',
     id: `custom-${Math.random().toString(36).slice(2, 8)}`,
     title: 'New scenario',
     date: 'June 1944',

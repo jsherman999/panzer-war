@@ -1,5 +1,5 @@
 {
-  "name": "@squadwar/terrain",
+  "name": "@panzerwar/terrain",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,5 +8,5 @@
   "exports": {
     ".": "./src/index.ts"
   },
-  "dependencies": { "@squadwar/hex": "workspace:*", "zod": "4.6.7" }
+  "dependencies": { "@panzerwar/hex": "workspace:*", "zod": "4.6.7" }
 }

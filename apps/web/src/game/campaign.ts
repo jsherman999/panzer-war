@@ -13,7 +13,7 @@ import {
   type CampaignAward,
   type GameState,
   type SideId,
-} from '@squadwar/engine';
+} from '@panzerwar/engine';
 import { registerScenario, rulesData, scenarioById } from './scenarios';
 import type { Controller } from './session';
 
@@ -36,7 +36,7 @@ export interface CampaignEntry {
 }
 
 export interface CampaignFile {
-  readonly format: 'squadwar-campaign@1';
+  readonly format: 'panzerwar-campaign@1';
   readonly id: string;
   /** The current identity (surname); a new one after a KIA. */
   readonly identity: string;
@@ -49,14 +49,14 @@ export interface CampaignFile {
   readonly createdAt: string;
 }
 
-const KEY = 'squadwar:campaign';
+const KEY = 'panzerwar:campaign';
 const SURNAMES = ['Adler', 'Barlow', 'Corin', 'Deane', 'Ellis', 'Farrow', 'Grant', 'Hollis', 'Ivers', 'Janek', 'Kerr', 'Lowell', 'Marek', 'Nolan', 'Orme', 'Prior'];
 
 export function loadCampaign(): CampaignFile | undefined {
   try {
     const raw = localStorage.getItem(KEY);
     const c = raw ? (JSON.parse(raw) as CampaignFile) : undefined;
-    return c?.format === 'squadwar-campaign@1' ? c : undefined;
+    return c?.format === 'panzerwar-campaign@1' ? c : undefined;
   } catch {
     return undefined;
   }
@@ -73,7 +73,7 @@ export function saveCampaign(c: CampaignFile | undefined): void {
 
 export function newCampaign(identity: string, plan: readonly { scenario: string; side: SideId }[], opponent: Controller): CampaignFile {
   return {
-    format: 'squadwar-campaign@1',
+    format: 'panzerwar-campaign@1',
     id: Math.random().toString(36).slice(2, 8),
     identity: identity.trim() || 'Wetzel',
     rank: 0,

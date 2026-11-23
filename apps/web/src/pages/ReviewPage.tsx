@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import type { HexKey } from '@squadwar/hex';
-import { PHASE_NAMES, type SideId } from '@squadwar/engine';
+import type { HexKey } from '@panzerwar/hex';
+import { PHASE_NAMES, type SideId } from '@panzerwar/engine';
 import type { PointerInfo } from '../board/renderer';
 import { drawFocus, drawLastFire, drawObjectives } from '../battle/overlays';
 import { downloadSave } from '../game/library';
@@ -206,7 +206,7 @@ function Review() {
         </label>
         <ViewToggle mode={view} onChange={(m) => setView(setViewMode(m))} />
         <FxSettingsButton />
-        <button className="btn" onClick={() => downloadSave(sv, `squadwar-${sv.scenario}-review.json`)} title="Download this game as a save file">
+        <button className="btn" onClick={() => downloadSave(sv, `panzerwar-${sv.scenario}-review.json`)} title="Download this game as a save file">
           Download
         </button>
       </TopBar>

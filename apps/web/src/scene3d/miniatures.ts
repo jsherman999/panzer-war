@@ -5,7 +5,7 @@
  * Geometry and materials are shared, so rebuilding the units is cheap.
  */
 import * as THREE from 'three';
-import { weaponType, type Ctx, type GameState, type Nation, type Unit } from '@squadwar/engine';
+import { weaponType, type Ctx, type GameState, type Nation, type Unit } from '@panzerwar/engine';
 
 const UNIFORM: Record<Nation, number> = { german: 0x8d978a, russian: 0xb19b66, american: 0x949058 };
 const HELMET: Record<Nation, number> = { german: 0x5a6258, russian: 0x6c7448, american: 0x66663f };

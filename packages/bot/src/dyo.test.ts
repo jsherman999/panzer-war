@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { rawBoards, rawRules } from '@squadwar/content';
-import { parseBoard } from '@squadwar/terrain';
-import { createGame, designYourOwn, makeCtx, parseRulesData, stackingProblem, type DyoRules, type DyoTerrain } from '@squadwar/engine';
+import { rawBoards, rawRules } from '@panzerwar/content';
+import { parseBoard } from '@panzerwar/terrain';
+import { createGame, designYourOwn, makeCtx, parseRulesData, stackingProblem, type DyoRules, type DyoTerrain } from '@panzerwar/engine';
 import { selfPlay } from './selfplay';
 
 const data = parseRulesData(rawRules);

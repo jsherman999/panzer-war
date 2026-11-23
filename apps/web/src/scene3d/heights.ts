@@ -4,8 +4,8 @@
  * level above their ground, multi-story buildings two, hills at their
  * level. World height = levels × LEVEL × exaggeration.
  */
-import { hexKey, pixelToHex, type Vec2 } from '@squadwar/hex';
-import type { Building, GameMap } from '@squadwar/terrain';
+import { hexKey, pixelToHex, type Vec2 } from '@panzerwar/hex';
+import type { Building, GameMap } from '@panzerwar/terrain';
 
 /** World units per level at exaggeration 1 (a hex is 2 units across ≈ 40 m). */
 export const LEVEL = 0.28;

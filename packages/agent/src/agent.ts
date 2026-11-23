@@ -6,7 +6,7 @@
  * failures, provider errors, a refusal or the budget hand the phase to the
  * scripted AI.
  */
-import { PHASE_NAMES, type Phase } from '@squadwar/engine';
+import { PHASE_NAMES, type Phase } from '@panzerwar/engine';
 import type { GameEnv } from './orders';
 import { costOf } from './pricing';
 import { PHASE_GUIDE, systemPrompt } from './prompt';

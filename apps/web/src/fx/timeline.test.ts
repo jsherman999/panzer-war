@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { decide } from '@squadwar/bot';
-import { createGame, tryAction, type GameEvent, type GameState } from '@squadwar/engine';
+import { decide } from '@panzerwar/bot';
+import { createGame, tryAction, type GameEvent, type GameState } from '@panzerwar/engine';
 import { ctxFor } from '../game/scenarios';
 import { sampleFx } from './sample';
 import { buildTimeline, type Cue } from './timeline';

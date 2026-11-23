@@ -4,7 +4,7 @@
  * through `visibleUnits`, the single visibility gate, so later rules that
  * hide units (concealment, hidden placement) only need to change it.
  */
-import { DIRECTIONS, DIRECTION_NAMES, hexKey, hexsideHexes, hexsideKey, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, DIRECTION_NAMES, hexKey, hexsideHexes, hexsideKey, type HexKey } from '@panzerwar/hex';
 import {
   FACING_NAMES,
   mpLeft as vehicleMpLeft,
@@ -27,7 +27,7 @@ import {
   type Ctx,
   type GameState,
   type Unit,
-} from '@squadwar/engine';
+} from '@panzerwar/engine';
 
 export const hexId = (ctx: Ctx, h: HexKey): string => hexLabel(ctx, h);
 

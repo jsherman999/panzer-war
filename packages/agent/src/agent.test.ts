@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { decide as botDecide, type Rationale } from '@squadwar/bot';
-import { applyAction, createGame, tryAction, type Action, type GameState } from '@squadwar/engine';
+import { decide as botDecide, type Rationale } from '@panzerwar/bot';
+import { applyAction, createGame, tryAction, type Action, type GameState } from '@panzerwar/engine';
 import { invariants, scenarioCtx } from '../../bot/src/selfplay';
 import { decide, newSpend, type Spend } from './agent';
 import { actionToOrder, type GameEnv, type Order } from './orders';

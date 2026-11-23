@@ -1,5 +1,5 @@
 {
-  "name": "@squadwar/bot",
+  "name": "@panzerwar/bot",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,12 +9,12 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@squadwar/hex": "workspace:*",
-    "@squadwar/engine": "workspace:*",
-    "@squadwar/los": "workspace:*",
-    "@squadwar/terrain": "workspace:*"
+    "@panzerwar/hex": "workspace:*",
+    "@panzerwar/engine": "workspace:*",
+    "@panzerwar/los": "workspace:*",
+    "@panzerwar/terrain": "workspace:*"
   },
   "devDependencies": {
-    "@squadwar/content": "workspace:*"
+    "@panzerwar/content": "workspace:*"
   }
 }

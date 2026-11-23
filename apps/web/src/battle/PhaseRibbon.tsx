@@ -1,4 +1,4 @@
-import { PHASE_NAMES, PLAYER_TURN_PHASES, breakLosses, exitedOf, objectiveStatus, type Ctx, type GameState } from '@squadwar/engine';
+import { PHASE_NAMES, PLAYER_TURN_PHASES, breakLosses, exitedOf, objectiveStatus, type Ctx, type GameState } from '@panzerwar/engine';
 
 /** Shorter phase names for narrow phones. */
 const SHORT: Record<string, string> = { defensiveFire: 'Def. Fire', advancingFire: 'Adv. Fire', closeCombat: 'Cl. Combat' };

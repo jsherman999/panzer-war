@@ -4,7 +4,7 @@
  * corrections, and fire for effect on a 7-hex blast area in Prep Fire (own
  * turn) or Defensive Fire (the opponent's).
  */
-import { DIRECTIONS, hexKey, neighbor, parseHexKey, type Direction, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, hexKey, neighbor, parseHexKey, type Direction, type HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import { losFrom } from '../ctx';
 import { d6, roll2d6 } from '../rng';

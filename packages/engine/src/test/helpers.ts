@@ -1,5 +1,5 @@
-import { rawRules } from '@squadwar/content';
-import { parseBoard, type BoardHex } from '@squadwar/terrain';
+import { rawRules } from '@panzerwar/content';
+import { parseBoard, type BoardHex } from '@panzerwar/terrain';
 import { makeCtx, parseRulesData, parseScenario, type Ctx } from '../index';
 import { createGame } from '../engine';
 import type { GameState, Unit, Vehicle } from '../types';
@@ -9,9 +9,9 @@ export const data = parseRulesData(rawRules);
 
 /** A test board "T" (open ground unless given) and a two-side scenario. */
 export function testCtx(hexes: Record<string, BoardHex> = {}, hexsides: Record<string, object> = {}, extra: Record<string, unknown> = {}): Ctx {
-  const board = parseBoard({ format: 'squadwar-board@1', id: 'T', name: 'Test', kind: 'city', seed: 1, hexes, hexsides });
+  const board = parseBoard({ format: 'panzerwar-board@1', id: 'T', name: 'Test', kind: 'city', seed: 1, hexes, hexsides });
   const sc = parseScenario({
-    format: 'squadwar-scenario@1',
+    format: 'panzerwar-scenario@1',
     id: 'test',
     title: 'Test',
     date: '1942',

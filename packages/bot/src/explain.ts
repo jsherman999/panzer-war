@@ -3,8 +3,8 @@
  * why, in terms a learner can check against the rules. Shared helpers keep
  * the phrasing consistent across phases.
  */
-import type { HexKey } from '@squadwar/hex';
-import { DICE2, exitedOf, hexLabel, hexTem, isLeader, objectiveStatus, sideUnitsIn, unitLabel, type Action, type Ctx, type GameState, type Unit } from '@squadwar/engine';
+import type { HexKey } from '@panzerwar/hex';
+import { DICE2, exitedOf, hexLabel, hexTem, isLeader, objectiveStatus, sideUnitsIn, unitLabel, type Action, type Ctx, type GameState, type Unit } from '@panzerwar/engine';
 
 export interface Rationale {
   /** What the decision is trying to achieve, in one line. */

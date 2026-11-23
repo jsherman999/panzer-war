@@ -1,5 +1,5 @@
-import { analyzeFire, fireOdds, resultText, iftLookup, unitLabel, type Ctx, type FireUnit, type GameState } from '@squadwar/engine';
-import type { HexKey } from '@squadwar/hex';
+import { analyzeFire, fireOdds, resultText, iftLookup, unitLabel, type Ctx, type FireUnit, type GameState } from '@panzerwar/engine';
+import type { HexKey } from '@panzerwar/hex';
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 

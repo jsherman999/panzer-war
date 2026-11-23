@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { priceOf, RECOMMENDED, type Effort, type ModelInfo, type Persona, type ProviderId } from '@squadwar/agent';
+import { priceOf, RECOMMENDED, type Effort, type ModelInfo, type Persona, type ProviderId } from '@panzerwar/agent';
 import { useLlm } from '../game/llm';
 
 const PROVIDERS: { id: ProviderId; name: string; host: string; keyHelp: string }[] = [
@@ -32,13 +32,13 @@ export function LlmSettings({ onClose }: { onClose: () => void }) {
     setStatus(undefined);
     llm.setKey(cfg.provider, key.trim(), remember);
     try {
-      const { makeProvider } = await import('@squadwar/agent/providers');
+      const { makeProvider } = await import('@panzerwar/agent/providers');
       const list = await makeProvider(cfg, key.trim()).listModels();
       setModels(list);
       setStatus({ ok: true, text: `Connected: ${list.length} model${list.length === 1 ? '' : 's'} available.` });
       if (list.length && !list.some((m) => m.id === cfg.model)) llm.setConfig({ model: (RECOMMENDED[cfg.provider]?.find((r) => list.some((m) => m.id === r)) ?? list[0]!.id) });
     } catch (e) {
-      const { anthropicError } = await import('@squadwar/agent/providers');
+      const { anthropicError } = await import('@panzerwar/agent/providers');
       setStatus({ ok: false, text: cfg.provider === 'anthropic' ? anthropicError(e) : (e as Error).message });
     } finally {
       setTesting(false);

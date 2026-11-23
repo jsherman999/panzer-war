@@ -1,4 +1,4 @@
-import type { HexKey } from '@squadwar/hex';
+import type { HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import type { IftResult } from '../data';
 import { d6, roll2d6 } from '../rng';

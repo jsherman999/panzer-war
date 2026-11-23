@@ -6,7 +6,7 @@ export function HomePage() {
   return (
     <main className="home">
       <div className="home-inner">
-        <h1 className="stencil home-title">Squad War</h1>
+        <h1 className="stencil home-title">Panzer War</h1>
         <p className="dim home-sub">WWII squad-level tactical hex combat</p>
         <nav className="home-menu">
           <button className="btn primary" onClick={() => go('play')}>

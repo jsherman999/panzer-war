@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
-import { composeMap, parseBoard, type BoardDef, type BoardHex, type GameMap } from '@squadwar/terrain';
-import { rawBoards } from '@squadwar/content';
+import { composeMap, parseBoard, type BoardDef, type BoardHex, type GameMap } from '@panzerwar/terrain';
+import { rawBoards } from '@panzerwar/content';
 import { bestLos, checkLos, viewshed, losProfile } from './los';
 
 function board(hexes: Record<string, BoardHex>, hexsides: BoardDef['hexsides'] = {}): GameMap {
-  const def = parseBoard({ format: 'squadwar-board@1', id: 'T', name: 'Test', kind: 'country', seed: 3, hexes, hexsides });
+  const def = parseBoard({ format: 'panzerwar-board@1', id: 'T', name: 'Test', kind: 'country', seed: 3, hexes, hexsides });
   return composeMap([{ board: 'T', x: 0, y: 0 }], { T: def });
 }
 const id = (m: GameMap, s: string) => {

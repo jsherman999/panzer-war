@@ -1,5 +1,5 @@
-import type { HexKey } from '@squadwar/hex';
-import { floorsOn, hasUpper, isUpper, leaderRating, mfAllowance, mpLeft, unitsIn, vehicleLabel, vehicleType, weaponType, weaponsIn, type Ctx, type GameState } from '@squadwar/engine';
+import type { HexKey } from '@panzerwar/hex';
+import { floorsOn, hasUpper, isUpper, leaderRating, mfAllowance, mpLeft, unitsIn, vehicleLabel, vehicleType, weaponType, weaponsIn, type Ctx, type GameState } from '@panzerwar/engine';
 
 export function StackPanel({
   ctx,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_OPTIONS, replay } from '@squadwar/engine';
+import { DEFAULT_OPTIONS, replay } from '@panzerwar/engine';
 import { scenarioCtx, selfPlay } from './selfplay';
 
 describe('bot self-play (scenario 1)', () => {

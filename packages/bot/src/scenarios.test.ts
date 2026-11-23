@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createGame } from '@squadwar/engine';
-import { rawScenarios } from '@squadwar/content';
+import { createGame } from '@panzerwar/engine';
+import { rawScenarios } from '@panzerwar/content';
 import { scenarioCtx } from './selfplay';
 
 const COVER = ['woods', 'woodBuilding', 'stoneBuilding', 'brush', 'orchard'];

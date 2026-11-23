@@ -3,7 +3,7 @@
  * the rules in force, how to work, and the scenario briefing. It is the
  * same for every decision of a game (byte-stable), so providers can cache it.
  */
-import type { Ctx } from '@squadwar/engine';
+import type { Ctx } from '@panzerwar/engine';
 import { briefing } from './serialize';
 import type { Persona } from './types';
 
@@ -81,7 +81,7 @@ const WESTERN_PRIMER = `WESTERN FRONT (§50–63):
 
 export function systemPrompt(ctx: Ctx, side: string, persona: Persona): string {
   return [
-    `You command one side in Squad War, a WWII squad-level hex wargame, against a human or computer opponent.`,
+    `You command one side in Panzer War, a WWII squad-level hex wargame, against a human or computer opponent.`,
     PERSONA[persona],
     PRIMER,
     ...(ctx.scenario.rulesLevel >= 22 ? [SPECIAL_PRIMER] : []),

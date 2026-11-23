@@ -1,5 +1,5 @@
-import { rawLegacyScenarios, rawRules, rawScenarios } from '@squadwar/content';
-import { makeCtx, parseRulesData, parseScenario, type Ctx, type RulesData, type Scenario } from '@squadwar/engine';
+import { rawLegacyScenarios, rawRules, rawScenarios } from '@panzerwar/content';
+import { makeCtx, parseRulesData, parseScenario, type Ctx, type RulesData, type Scenario } from '@panzerwar/engine';
 import { allBoards } from '../content';
 
 let data: RulesData | undefined;
@@ -16,7 +16,7 @@ export function allScenarios(): Scenario[] {
 
 // ---- Custom scenarios (Design Your Own, the scenario editor, campaigns) ----
 
-const CUSTOM_KEY = 'squadwar:scenarios';
+const CUSTOM_KEY = 'panzerwar:scenarios';
 const custom = new Map<string, Scenario>();
 let customLoaded = false;
 

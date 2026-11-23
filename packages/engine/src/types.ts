@@ -1,4 +1,4 @@
-import type { HexKey } from '@squadwar/hex';
+import type { HexKey } from '@panzerwar/hex';
 
 export type SideId = string;
 export type Nation = 'german' | 'russian' | 'american';

@@ -2,7 +2,7 @@
  * Riders on tanks, SP guns and halftracks (§31, §47), and AT guns (§48):
  * boarding and getting off, and pushing a gun.
  */
-import { directionTo, parseHexKey, type HexKey } from '@squadwar/hex';
+import { directionTo, parseHexKey, type HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import { carried, enemiesIn, hexLabel, isLeader, moveCost, range, squadType, unitLabel } from '../queries';
 import { RuleError, type GameState, type Unit, type Vehicle } from '../types';

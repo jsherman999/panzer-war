@@ -17,13 +17,13 @@ import {
   type LlmConfig,
   type ProviderId,
   type Spend,
-} from '@squadwar/agent';
-import type { SideId } from '@squadwar/engine';
+} from '@panzerwar/agent';
+import type { SideId } from '@panzerwar/engine';
 import { ctxFor } from './scenarios';
 import { useSession } from './session';
 
-const CONFIG_KEY = 'squadwar:llm';
-const KEYS_KEY = 'squadwar:keys';
+const CONFIG_KEY = 'panzerwar:llm';
+const KEYS_KEY = 'panzerwar:keys';
 
 export const DEFAULT_CONFIG: LlmConfig = {
   provider: 'anthropic',
@@ -177,7 +177,7 @@ export async function runLlmPhase(side: SideId): Promise<void> {
       return;
     }
     // Provider adapters (and the Anthropic SDK) load only when an LLM plays.
-    const { makeProvider } = await import('@squadwar/agent/providers');
+    const { makeProvider } = await import('@panzerwar/agent/providers');
     const provider = makeProvider(cfg, key);
     const r = await playPhase({
       provider,

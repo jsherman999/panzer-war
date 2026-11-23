@@ -1,6 +1,6 @@
-import { hexsideEndpoints, hexsideHexes, hexToPixel, parseHexKey, type HexKey, type Vec2 } from '@squadwar/hex';
-import { mapGeometry, type GameMap } from '@squadwar/terrain';
-import type { LosResult } from '@squadwar/los';
+import { hexsideEndpoints, hexsideHexes, hexToPixel, parseHexKey, type HexKey, type Vec2 } from '@panzerwar/hex';
+import { mapGeometry, type GameMap } from '@panzerwar/terrain';
+import type { LosResult } from '@panzerwar/los';
 import { hexFill, hexOutline, type Pen } from '../draw/pen';
 
 export const LOS_COLORS = { clear: 0x6fe06a, blocked: 0xff5a46, hindrance: 0xf2d04b, end: 0xf0c66b, blind: 0xff7a5a };

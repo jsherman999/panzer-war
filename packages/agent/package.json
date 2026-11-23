@@ -1,5 +1,5 @@
 {
-  "name": "@squadwar/agent",
+  "name": "@panzerwar/agent",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,13 +11,13 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.3.0",
-    "@squadwar/bot": "workspace:*",
-    "@squadwar/engine": "workspace:*",
-    "@squadwar/hex": "workspace:*",
-    "@squadwar/los": "workspace:*",
-    "@squadwar/terrain": "workspace:*"
+    "@panzerwar/bot": "workspace:*",
+    "@panzerwar/engine": "workspace:*",
+    "@panzerwar/hex": "workspace:*",
+    "@panzerwar/los": "workspace:*",
+    "@panzerwar/terrain": "workspace:*"
   },
   "devDependencies": {
-    "@squadwar/content": "workspace:*"
+    "@panzerwar/content": "workspace:*"
   }
 }

@@ -6,8 +6,8 @@
  * values are this project's own; the attacker's force is bought with points
  * in proportion to the defender's, instead of by secret bids.
  */
-import { mulberry32, type HexKey } from '@squadwar/hex';
-import { composeMap, type BoardDef, type GameMap, type MapHex } from '@squadwar/terrain';
+import { mulberry32, type HexKey } from '@panzerwar/hex';
+import { composeMap, type BoardDef, type GameMap, type MapHex } from '@panzerwar/terrain';
 import { parseScenario, type RulesData, type Scenario } from './data';
 import type { Nation } from './types';
 
@@ -257,7 +257,7 @@ export function designYourOwn(data: RulesData, boards: Readonly<Record<string, B
   }[vKind];
   const title = `${pick(['Clash', 'Fight', 'Action', 'Struggle', 'Assault'])} at ${boardName(defBoard)}`;
   const raw = {
-    format: 'squadwar-scenario@1',
+    format: 'panzerwar-scenario@1',
     id: `dyo-${opts.seed >>> 0}`,
     title,
     date,

@@ -41,7 +41,7 @@ export function openAIProvider(opts: OpenAIOptions): ChatProvider {
   const headers = (): Record<string, string> => ({
     'content-type': 'application/json',
     ...(opts.apiKey ? { authorization: `Bearer ${opts.apiKey}` } : {}),
-    ...(opts.id === 'openrouter' ? { 'X-Title': 'Squad War' } : {}),
+    ...(opts.id === 'openrouter' ? { 'X-Title': 'Panzer War' } : {}),
   });
   async function call(path: string, body: unknown, signal?: AbortSignal): Promise<Record<string, unknown>> {
     const res = await doFetch(`${base}${path}`, { method: body ? 'POST' : 'GET', headers: headers(), ...(body ? { body: JSON.stringify(body) } : {}), ...(signal ? { signal } : {}) });

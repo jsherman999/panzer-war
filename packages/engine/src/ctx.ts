@@ -1,6 +1,6 @@
-import type { HexKey } from '@squadwar/hex';
-import { colIndex, composeMap, type BoardDef, type GameMap } from '@squadwar/terrain';
-import { bestLos, checkLos, type LosResult } from '@squadwar/los';
+import type { HexKey } from '@panzerwar/hex';
+import { colIndex, composeMap, type BoardDef, type GameMap } from '@panzerwar/terrain';
+import { bestLos, checkLos, type LosResult } from '@panzerwar/los';
 import type { RulesData, Scenario } from './data';
 import type { SideId } from './types';
 

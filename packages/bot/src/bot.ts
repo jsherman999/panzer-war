@@ -6,7 +6,7 @@
  * odds are good, move stacks towards objectives from cover to cover, close
  * assault at favourable odds.
  */
-import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
 import {
   analyzeFire,
   canRally,
@@ -46,9 +46,9 @@ import {
   type FireUnit,
   type GameState,
   type Unit,
-} from '@squadwar/engine';
+} from '@panzerwar/engine';
 import { chanceAtMost, hexId, leaderNote, objectiveNear, pct, stackName, terrainNote, unitList, type Decision, type Rationale } from './explain';
-import { canOperateSpecial, fortMoveCost, isSewerEntrance } from '@squadwar/engine';
+import { canOperateSpecial, fortMoveCost, isSewerEntrance } from '@panzerwar/engine';
 import { afvAssaultTarget, antiTankDecision, vehicleFireDecision, vehicleMoveDecision, vehicleRepairDecision } from './armor';
 import { artilleryDecision, starshellDecision } from './support';
 

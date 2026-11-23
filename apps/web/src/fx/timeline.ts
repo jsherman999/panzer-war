@@ -6,8 +6,8 @@
  *
  * Positions are map units (x, y) plus a height z in rules levels.
  */
-import { hexToPixel, parseHexKey, type HexKey } from '@squadwar/hex';
-import type { Ctx, GameEvent, GameState } from '@squadwar/engine';
+import { hexToPixel, parseHexKey, type HexKey } from '@panzerwar/hex';
+import type { Ctx, GameEvent, GameState } from '@panzerwar/engine';
 import { buildingLevels, EYE } from '../scene3d/heights';
 
 export interface Pt {

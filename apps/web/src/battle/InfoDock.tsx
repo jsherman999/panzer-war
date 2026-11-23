@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { LoggedEvent } from '../game/session';
 import { LogPanel } from './LogPanel';
 
-const KEY_H = 'squadwar:dockHeight';
-const KEY_OPEN = 'squadwar:dockOpen';
+const KEY_H = 'panzerwar:dockHeight';
+const KEY_OPEN = 'panzerwar:dockOpen';
 const MIN_H = 150;
 
 function load(key: string, fallback: number): number {

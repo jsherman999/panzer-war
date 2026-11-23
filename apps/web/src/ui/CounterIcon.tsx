@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { Nation, UnitType, VehicleType } from '@squadwar/engine';
+import type { Nation, UnitType, VehicleType } from '@panzerwar/engine';
 import { drawUnitFace, drawVehicleFace } from '../board/counterFace';
 
 /**

@@ -1,4 +1,4 @@
-import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
 import {
   STAIRS_MF,
   floorsOn,
@@ -28,7 +28,7 @@ import {
   type Ctx,
   type FireUnit,
   type GameState,
-} from '@squadwar/engine';
+} from '@panzerwar/engine';
 import { FireCalc } from './FireCalc';
 import { defaultFirers } from './firers';
 

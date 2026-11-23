@@ -7,7 +7,7 @@
  * and anything not in the state passed in (pass the viewer's fogged state
  * to leave out hidden units) are not counted.
  */
-import { hexDistance, parseHexKey, type HexKey } from '@squadwar/hex';
+import { hexDistance, parseHexKey, type HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import { carried, hexTem, isOpenGround, leaderType, squadType, weaponType } from '../queries';
 import type { GameState, SideId } from '../types';

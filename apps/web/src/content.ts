@@ -1,5 +1,5 @@
-import { rawBoards } from '@squadwar/content';
-import { composeMap, parseBoard, type BoardDef, type GameMap, type MapLayout } from '@squadwar/terrain';
+import { rawBoards } from '@panzerwar/content';
+import { composeMap, parseBoard, type BoardDef, type GameMap, type MapLayout } from '@panzerwar/terrain';
 
 let boardCache: Record<string, BoardDef> | undefined;
 

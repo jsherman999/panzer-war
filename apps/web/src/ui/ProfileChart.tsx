@@ -1,5 +1,5 @@
-import type { GameMap } from '@squadwar/terrain';
-import { losProfile, type LosResult } from '@squadwar/los';
+import type { GameMap } from '@panzerwar/terrain';
+import { losProfile, type LosResult } from '@panzerwar/los';
 
 const W = 300;
 const H = 120;

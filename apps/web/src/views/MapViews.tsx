@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import type { HexKey } from '@squadwar/hex';
-import type { GameMap } from '@squadwar/terrain';
-import type { LosResult } from '@squadwar/los';
-import type { Ctx, GameState } from '@squadwar/engine';
+import type { HexKey } from '@panzerwar/hex';
+import type { GameMap } from '@panzerwar/terrain';
+import type { LosResult } from '@panzerwar/los';
+import type { Ctx, GameState } from '@panzerwar/engine';
 import { BoardView } from '../board/BoardView';
 import { drawUnits } from '../board/counters';
 import type { BoardRenderer, OverlayLayer, RendererEvents } from '../board/renderer';
@@ -10,7 +10,7 @@ import { hexOutline, type Pen } from '../draw/pen';
 import { pixiPen } from '../draw/pixiPen';
 import type { PovSpec, Quality, Scene3D } from '../scene3d/scene';
 import { slidingGroupState } from './slideState';
-import { hexToPixel, parseHexKey } from '@squadwar/hex';
+import { hexToPixel, parseHexKey } from '@panzerwar/hex';
 import { playCue, setListener } from '../fx/audio';
 import { DiceTray } from '../fx/DiceTray';
 import { Fx2D } from '../fx/fx2d';
@@ -65,18 +65,18 @@ function store(key: string, v: string): void {
 }
 
 export function loadViewMode(): ViewMode {
-  const m = load<ViewMode>('squadwar:view', '2d');
+  const m = load<ViewMode>('panzerwar:view', '2d');
   return m === '3d' || m === 'split' ? m : '2d';
 }
 
 export function nextViewMode(m: ViewMode): ViewMode {
   const next: ViewMode = m === '2d' ? '3d' : m === '3d' ? 'split' : '2d';
-  store('squadwar:view', next);
+  store('panzerwar:view', next);
   return next;
 }
 
 export function setViewMode(m: ViewMode): ViewMode {
-  store('squadwar:view', m);
+  store('panzerwar:view', m);
   return m;
 }
 
@@ -93,9 +93,9 @@ export function MapViews(p: MapViewsProps) {
   const [mounted2d, setMounted2d] = useState(show2d);
   if (show3d && !mounted3d) setMounted3d(true);
   if (show2d && !mounted2d) setMounted2d(true);
-  const [quality, setQuality] = useState<Quality>(() => load<Quality>('squadwar:quality', 'medium'));
-  const [unitStyle, setUnitStyle] = useState<'counters' | 'miniatures'>(() => load<'counters' | 'miniatures'>('squadwar:unitStyle', 'counters'));
-  const [exag, setExag] = useState(() => Number(load('squadwar:exaggeration', '1.6')) || 1.6);
+  const [quality, setQuality] = useState<Quality>(() => load<Quality>('panzerwar:quality', 'medium'));
+  const [unitStyle, setUnitStyle] = useState<'counters' | 'miniatures'>(() => load<'counters' | 'miniatures'>('panzerwar:unitStyle', 'counters'));
+  const [exag, setExag] = useState(() => Number(load('panzerwar:exaggeration', '1.6')) || 1.6);
 
   const onReady2d = p.onReady2d;
   const ready2d = (r: BoardRenderer | undefined) => {
@@ -331,7 +331,7 @@ export function MapViews(p: MapViewsProps) {
                   onChange={(e) => {
                     const q = e.target.value as Quality;
                     setQuality(q);
-                    store('squadwar:quality', q);
+                    store('panzerwar:quality', q);
                   }}
                 >
                   <option value="low">Low</option>
@@ -347,7 +347,7 @@ export function MapViews(p: MapViewsProps) {
                     onChange={(e) => {
                       const v = e.target.value as 'counters' | 'miniatures';
                       setUnitStyle(v);
-                      store('squadwar:unitStyle', v);
+                      store('panzerwar:unitStyle', v);
                     }}
                   >
                     <option value="counters">Counters</option>
@@ -366,7 +366,7 @@ export function MapViews(p: MapViewsProps) {
                   onChange={(e) => {
                     const x = Number(e.target.value);
                     setExag(x);
-                    store('squadwar:exaggeration', String(x));
+                    store('panzerwar:exaggeration', String(x));
                   }}
                 />
               </label>

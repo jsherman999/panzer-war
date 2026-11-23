@@ -2,7 +2,7 @@
  * Infantry special rules (§22–27): smoke, demolition charges, concealment,
  * fanaticism and sewer movement. Flamethrower fire lives in fire.ts.
  */
-import { DIRECTIONS, hexKey, hexsideKey, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, hexKey, hexsideKey, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import { d6 } from '../rng';
 import {

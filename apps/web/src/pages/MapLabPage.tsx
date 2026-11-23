@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { hexToPixel, type HexKey } from '@squadwar/hex';
-import { bestLos, canBeUpper, checkLos, viewshed, type LosResult } from '@squadwar/los';
+import { hexToPixel, type HexKey } from '@panzerwar/hex';
+import { bestLos, canBeUpper, checkLos, viewshed, type LosResult } from '@panzerwar/los';
 import type { PointerInfo } from '../board/renderer';
 import { drawLos, drawLosMarks, drawViewshed } from '../board/losOverlay';
 import { mapFor } from '../content';

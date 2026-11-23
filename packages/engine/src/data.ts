@@ -3,7 +3,7 @@
  * Values come from docs/REFERENCE_TABLES.md and live in packages/content.
  */
 import { z } from 'zod';
-import { MapLayoutSchema } from '@squadwar/terrain';
+import { MapLayoutSchema } from '@panzerwar/terrain';
 
 const Nation = z.enum(['german', 'russian', 'american']);
 
@@ -277,7 +277,7 @@ export type Victory = z.infer<typeof VictorySchema>;
 
 export const ScenarioSchema = z
   .object({
-    format: z.literal('squadwar-scenario@1'),
+    format: z.literal('panzerwar-scenario@1'),
     id: z.string(),
     /**
      * Raised whenever a built-in scenario's forces or set-up change (absent means 1).

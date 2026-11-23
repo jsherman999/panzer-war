@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createGame } from '@squadwar/engine';
+import { createGame } from '@panzerwar/engine';
 import { ctxFor } from '../game/scenarios';
 import { slidingGroupState } from './slideState';
 

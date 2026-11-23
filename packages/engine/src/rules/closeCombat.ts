@@ -1,5 +1,5 @@
 /** Close Combat (§20). Attacks are designated by both sides, then resolved simultaneously. */
-import type { HexKey } from '@squadwar/hex';
+import type { HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import { roll2d6 } from '../rng';
 import { carried, hexLabel, isLeader, leaderType, sideUnitsIn, squadType, unitLabel, unitsIn, weaponType } from '../queries';

@@ -1,5 +1,5 @@
-import type { HexKey } from '@squadwar/hex';
-import { canOperateSpecial, carried, isLeader, leaderType, squadType, weaponType, type Ctx, type FireUnit, type GameState } from '@squadwar/engine';
+import type { HexKey } from '@panzerwar/hex';
+import { canOperateSpecial, carried, isLeader, leaderType, squadType, weaponType, type Ctx, type FireUnit, type GameState } from '@panzerwar/engine';
 
 const MG = new Set(['LMG', 'MMG', 'HMG']);
 

@@ -2,9 +2,9 @@
  * The LLM's tools (PLAN.md §7.7). They read the game only through the
  * serializer's visibility gate and change it only through engine actions.
  */
-import { DIRECTIONS, hexKey, hexToPixel, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
-import { decide, fireOptions } from '@squadwar/bot';
-import { analyzeFire, exposureAt, fireOdds, losFrom, mfLeft, moveCost, range, type Ctx, type GameState } from '@squadwar/engine';
+import { DIRECTIONS, hexKey, hexToPixel, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
+import { decide, fireOptions } from '@panzerwar/bot';
+import { analyzeFire, exposureAt, fireOdds, losFrom, mfLeft, moveCost, range, type Ctx, type GameState } from '@panzerwar/engine';
 import { actionToOrder, executeOrder, fireUnitsFor, orderSchema, type GameEnv, type Order } from './orders';
 import { describeHexes, hexId, hexKeyOf, situation } from './serialize';
 import { normaliseOrder, standingOrderSchema, type StandingOrder } from './standing';

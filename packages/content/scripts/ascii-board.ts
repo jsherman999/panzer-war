@@ -9,7 +9,7 @@
  *   A-Z  stone building
  *   1-3  open ground on hill level 1..3
  */
-import { BOARD_COLS, localId, type BoardDef, type BoardHex, type BoardHexside } from '@squadwar/terrain';
+import { BOARD_COLS, localId, type BoardDef, type BoardHex, type BoardHexside } from '@panzerwar/terrain';
 
 type Cell = { c: number; k: number };
 const DIR_NAMES = ['N', 'NE', 'SE', 'S', 'SW', 'NW'] as const;
@@ -196,7 +196,7 @@ export function buildBoard(spec: AsciiBoardSpec): BoardDef {
   for (const s of spec.sewers ?? []) hexes[s] = { ...(hexes[s] ?? {}), sw: true };
 
   return {
-    format: 'squadwar-board@1',
+    format: 'panzerwar-board@1',
     id: spec.id,
     name: spec.name,
     kind: spec.kind,

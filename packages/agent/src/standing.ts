@@ -4,8 +4,8 @@
  * game carries out without asking anyone. Used by the LLM (to save calls)
  * and by human players (presets).
  */
-import { fireOptions, type Decision } from '@squadwar/bot';
-import { carried, range, squadType, weaponType, type Ctx, type GameState } from '@squadwar/engine';
+import { fireOptions, type Decision } from '@panzerwar/bot';
+import { carried, range, squadType, weaponType, type Ctx, type GameState } from '@panzerwar/engine';
 import { hexId } from './serialize';
 
 export interface StandingOrder {

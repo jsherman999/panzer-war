@@ -5,8 +5,8 @@
  * Enemy minefields stay off the map until found (§55.1).
  * Hot-seat and AI-vs-AI games show everything, with concealed units badged.
  */
-import type { HexKey } from '@squadwar/hex';
-import type { GameState } from '@squadwar/engine';
+import type { HexKey } from '@panzerwar/hex';
+import type { GameState } from '@panzerwar/engine';
 
 export interface FogView {
   /** The state to draw: extra concealed enemy units are removed. */

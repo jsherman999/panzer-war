@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { GameMap } from '@squadwar/terrain';
+import type { GameMap } from '@panzerwar/terrain';
 import type { RendererEvents } from '../board/renderer';
 import { Scene3D } from './scene';
 

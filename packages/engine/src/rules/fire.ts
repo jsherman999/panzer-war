@@ -5,8 +5,8 @@
  * dice are rolled; it also powers the fire calculator and odds preview.
  * resolveFire() rolls, checks breakdown and applies the results.
  */
-import { hexDistance, hexKey, hexToPixel, hexesInRange, neighbor as neighborOf, hexsideKey as hexsideKeyOf, parseHexKey, type HexKey } from '@squadwar/hex';
-import { checkLos } from '@squadwar/los';
+import { hexDistance, hexKey, hexToPixel, hexesInRange, neighbor as neighborOf, hexsideKey as hexsideKeyOf, parseHexKey, type HexKey } from '@panzerwar/hex';
+import { checkLos } from '@panzerwar/los';
 import type { Ctx } from '../ctx';
 import { losFrom } from '../ctx';
 import type { IftResult } from '../data';

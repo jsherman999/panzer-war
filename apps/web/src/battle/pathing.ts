@@ -1,5 +1,5 @@
-import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
-import { STAIRS_MF, enemiesIn, isUpper, mfLeft, moveCost, vehicleStepCost, vehicleType, type Ctx, type GameState } from '@squadwar/engine';
+import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
+import { STAIRS_MF, enemiesIn, isUpper, mfLeft, moveCost, vehicleStepCost, vehicleType, type Ctx, type GameState } from '@panzerwar/engine';
 
 export interface PathStep {
   readonly hex: HexKey;

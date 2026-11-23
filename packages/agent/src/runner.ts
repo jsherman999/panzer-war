@@ -5,7 +5,7 @@
  * - routine phases (rally, rout, close combat, setup) and every fallback go
  *   to the scripted AI, so the game always moves on.
  */
-import { decide as botDecide } from '@squadwar/bot';
+import { decide as botDecide } from '@panzerwar/bot';
 import type { GameEnv } from './orders';
 import { decide, LLM_PHASES, type FallbackReason, type Spend } from './agent';
 import { standingFire } from './standing';

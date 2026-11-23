@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { rawScenarios } from '@squadwar/content';
-import { DEFAULT_OPTIONS, replay } from '@squadwar/engine';
+import { rawScenarios } from '@panzerwar/content';
+import { DEFAULT_OPTIONS, replay } from '@panzerwar/engine';
 import { scenarioCtx, selfPlay } from './selfplay';
 
 /** The front-line series (h1–h12): every scenario plays to a result and replays exactly. */

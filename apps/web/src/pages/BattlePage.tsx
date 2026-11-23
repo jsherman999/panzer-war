@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { DIRECTIONS, hexDistance, hexKey, hexToPixel, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, hexDistance, hexKey, hexToPixel, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
 import {
   FACING_NAMES,
   PHASE_NAMES,
@@ -24,8 +24,8 @@ import {
   type Exposure,
   type GameState,
   type Threat,
-} from '@squadwar/engine';
-import { bestLos, canBeUpper, viewshed, type LosResult } from '@squadwar/los';
+} from '@panzerwar/engine';
+import { bestLos, canBeUpper, viewshed, type LosResult } from '@panzerwar/los';
 import type { BoardRenderer, PointerInfo } from '../board/renderer';
 import { drawLos, drawLosMarks } from '../board/losOverlay';
 import { hexOutline } from '../draw/pen';
@@ -69,8 +69,8 @@ import { fxPlayer } from '../fx/player';
 import { SPEED_SCALE, useFxSettings } from '../fx/settings';
 import { buildTimeline } from '../fx/timeline';
 import { cancelLlm, llmBusy, runLlmPhase, useLlm } from '../game/llm';
-import { STANDING_PRESETS, standingFire } from '@squadwar/agent';
-import { fireOptions } from '@squadwar/bot';
+import { STANDING_PRESETS, standingFire } from '@panzerwar/agent';
+import { fireOptions } from '@panzerwar/bot';
 import { go } from '../router';
 import { describeHex } from '../ui/describe';
 import { HexCard } from '../ui/HexCard';
@@ -89,7 +89,7 @@ const SPEED_MS: Record<Speed, number> = { slow: 2400, normal: 900, fast: 200, ma
 
 function loadSpeed(): Speed {
   try {
-    const v = localStorage.getItem('squadwar:speed');
+    const v = localStorage.getItem('panzerwar:speed');
     return v === 'slow' || v === 'fast' || v === 'max' ? v : 'normal';
   } catch {
     return 'normal';
@@ -155,13 +155,13 @@ function Battle() {
   const [threat, setThreat] = useState(false);
   type Automation = 'assisted' | 'streamlined' | 'delegated' | 'manual';
   const [automation, setAutomation] = useState<Automation>(() => {
-    const v = localStorage.getItem('squadwar:automation');
+    const v = localStorage.getItem('panzerwar:automation');
     return v === 'manual' || v === 'streamlined' || v === 'delegated' ? v : 'assisted';
   });
   /** Phases the scripted AI plays for you under Delegated automation. */
   const [delegated, setDelegated] = useState<ReadonlySet<string>>(() => {
     try {
-      const v = JSON.parse(localStorage.getItem('squadwar:delegate') ?? 'null') as string[] | null;
+      const v = JSON.parse(localStorage.getItem('panzerwar:delegate') ?? 'null') as string[] | null;
       return new Set(v ?? ['rally', 'rout', 'defensiveFire', 'closeCombat']);
     } catch {
       return new Set(['rally', 'rout', 'defensiveFire', 'closeCombat']);
@@ -170,7 +170,7 @@ function Battle() {
   /** Where the decision card and the combat log go: a dock under the map (wide screens) or the right-hand panel. */
   const [infoLayout, setInfoLayoutRaw] = useState<'dock' | 'side'>(() => {
     try {
-      const v = localStorage.getItem('squadwar:infoLayout');
+      const v = localStorage.getItem('panzerwar:infoLayout');
       if (v === 'dock' || v === 'side') return v;
     } catch {
       // ignore
@@ -180,7 +180,7 @@ function Battle() {
   const setInfoLayout = (v: 'dock' | 'side') => {
     setInfoLayoutRaw(v);
     try {
-      localStorage.setItem('squadwar:infoLayout', v);
+      localStorage.setItem('panzerwar:infoLayout', v);
     } catch {
       // ignore
     }
@@ -195,7 +195,7 @@ function Battle() {
   }, []);
   const docked = infoLayout === 'dock' && wide;
   /** Your standing orders for Defensive Fire under Streamlined automation. */
-  const [standing, setStanding] = useState<string>(() => localStorage.getItem('squadwar:standing') ?? 'open');
+  const [standing, setStanding] = useState<string>(() => localStorage.getItem('panzerwar:standing') ?? 'open');
   const [notice, setNotice] = useState<string>();
   /** The objective picked in the Objectives list, lit up on the map. */
   const [objFocus, setObjFocus] = useState<string>();
@@ -836,7 +836,7 @@ function Battle() {
 
   const exportSave = () => {
     const save = session.save();
-    if (save) downloadSave(save, `squadwar-${save.scenario}-t${s.turn}.json`);
+    if (save) downloadSave(save, `panzerwar-${save.scenario}-t${s.turn}.json`);
   };
   const saveToLibrary = () => {
     session
@@ -903,7 +903,7 @@ function Battle() {
                 const v = e.target.value as Speed;
                 setSpeed(v);
                 try {
-                  localStorage.setItem('squadwar:speed', v);
+                  localStorage.setItem('panzerwar:speed', v);
                 } catch {
                   // ignore
                 }
@@ -970,7 +970,7 @@ function Battle() {
             const v = e.target.value as Automation;
             setAutomation(v);
             try {
-              localStorage.setItem('squadwar:automation', v);
+              localStorage.setItem('panzerwar:automation', v);
             } catch {
               // ignore
             }
@@ -1275,7 +1275,7 @@ function Battle() {
                       else next.delete(ph);
                       setDelegated(next);
                       try {
-                        localStorage.setItem('squadwar:delegate', JSON.stringify([...next]));
+                        localStorage.setItem('panzerwar:delegate', JSON.stringify([...next]));
                       } catch {
                         // ignore
                       }
@@ -1296,7 +1296,7 @@ function Battle() {
                   onChange={(e) => {
                     setStanding(e.target.value);
                     try {
-                      localStorage.setItem('squadwar:standing', e.target.value);
+                      localStorage.setItem('panzerwar:standing', e.target.value);
                     } catch {
                       // ignore
                     }

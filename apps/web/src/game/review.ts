@@ -3,7 +3,7 @@
  * state, with a cursor over its decisions.
  */
 import { create } from 'zustand';
-import type { GameState } from '@squadwar/engine';
+import type { GameState } from '@panzerwar/engine';
 import { replaySave, type LoggedEvent, type SaveFile } from './session';
 
 interface ReviewState {

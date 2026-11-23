@@ -6,8 +6,8 @@ import { oddsColumn } from '../rules/closeCombat';
 import { mfAllowance } from '../rules/movement';
 import { routOptions } from '../rules/rout';
 import { makeCtx, parseScenario } from '../index';
-import { rawBoards, rawScenarios } from '@squadwar/content';
-import { parseBoard } from '@squadwar/terrain';
+import { rawBoards, rawScenarios } from '@panzerwar/content';
+import { parseBoard } from '@panzerwar/terrain';
 import type { GameEvent } from '../types';
 import { blankState, data, hexOf, put, putVehicle, testCtx } from './helpers';
 

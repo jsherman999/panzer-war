@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DIRECTIONS, hexKey, neighbor, parseHexKey } from '@squadwar/hex';
+import { DIRECTIONS, hexKey, neighbor, parseHexKey } from '@panzerwar/hex';
 import { applyAction, tryAction } from '../engine';
 import { analyzeVehicleFire, hitAspect, hitChance, inArc, vehicleStepCost } from '../rules/armor';
 import { blankState, hexOf, put, putVehicle, testCtx } from './helpers';

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { designYourOwn, type DyoRules, type DyoTerrain } from '@squadwar/engine';
+import { designYourOwn, type DyoRules, type DyoTerrain } from '@panzerwar/engine';
 import { allBoards } from '../content';
 import { registerScenario, rulesData } from '../game/scenarios';
 import { go } from '../router';

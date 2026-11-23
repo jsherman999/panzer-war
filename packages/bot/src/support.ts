@@ -2,8 +2,8 @@
  * The scripted AI for support: offboard artillery (§45–46) and starshells at
  * night (§49), with explained decisions.
  */
-import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
-import { carried, isLeader, range, tryAction, unitLabel, weaponType, type Action, type Battery, type Ctx, type GameState, type Unit } from '@squadwar/engine';
+import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
+import { carried, isLeader, range, tryAction, unitLabel, weaponType, type Action, type Battery, type Ctx, type GameState, type Unit } from '@panzerwar/engine';
 import { hexId, objectiveNear, type Decision } from './explain';
 
 const legal = (ctx: Ctx, s: GameState, a: Action) => tryAction(ctx, s, a).ok;

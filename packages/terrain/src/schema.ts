@@ -47,7 +47,7 @@ export const LOCAL_HEXSIDE_ID = /^([A-Z]|AA|BB|CC|DD|EE|FF|GG)(10|[0-9])\/(N|NE|
 
 export const BoardSchema = z
   .object({
-    format: z.literal('squadwar-board@1'),
+    format: z.literal('panzerwar-board@1'),
     /** Single capital letter; becomes the prefix of display ids ("A-K5"). */
     id: z.string().regex(/^[A-Z]$/),
     name: z.string().min(1),

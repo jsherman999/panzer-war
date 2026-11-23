@@ -4,9 +4,9 @@
  * before dice, saves and selection.
  */
 import { create } from 'zustand';
-import type { HexKey } from '@squadwar/hex';
-import { DEFAULT_OPTIONS, createGame, parseScenario, tryAction, type Action, type Ctx, type GameEvent, type GameOptions, type GameState, type SideId } from '@squadwar/engine';
-import { decide, type Rationale } from '@squadwar/bot';
+import type { HexKey } from '@panzerwar/hex';
+import { DEFAULT_OPTIONS, createGame, parseScenario, tryAction, type Action, type Ctx, type GameEvent, type GameOptions, type GameState, type SideId } from '@panzerwar/engine';
+import { decide, type Rationale } from '@panzerwar/bot';
 import { putGame } from './library';
 import { ctxFor, customScenario, registerScenario, savedScenarioId, scenarioById, scenarioRef } from './scenarios';
 
@@ -20,7 +20,7 @@ export interface LoggedEvent extends GameEvent {
 }
 
 export interface SaveFile {
-  readonly format: 'squadwar-save@1';
+  readonly format: 'panzerwar-save@1';
   readonly scenario: string;
   /** Revision of the built-in scenario the game was played on; absent means the first. */
   readonly scenarioRev?: number;
@@ -340,7 +340,7 @@ export const useSession = create<SessionState>((set, get) => ({
     if (!st.scenarioId) return undefined;
     const last = st.states[st.states.length - 1];
     return {
-      format: 'squadwar-save@1',
+      format: 'panzerwar-save@1',
       ...scenarioRef(st.scenarioId),
       ...(customScenario(st.scenarioId) ? { scenarioData: customScenario(st.scenarioId) } : {}),
       seed: st.seed,
@@ -367,7 +367,7 @@ export function sessionCtx(): Ctx | undefined {
   return id ? ctxFor(id) : undefined;
 }
 
-const AUTOSAVE = 'squadwar:autosave';
+const AUTOSAVE = 'panzerwar:autosave';
 
 function persist(st: SessionState): void {
   const save = st.save();
@@ -384,7 +384,7 @@ export function loadAutosave(): SaveFile | undefined {
     const raw = localStorage.getItem(AUTOSAVE);
     if (!raw) return undefined;
     const s = JSON.parse(raw) as SaveFile;
-    return s.format === 'squadwar-save@1' ? s : undefined;
+    return s.format === 'panzerwar-save@1' ? s : undefined;
   } catch {
     return undefined;
   }

@@ -8,7 +8,7 @@ import {
   oppositeDir,
   type Direction,
   type HexKey,
-} from '@squadwar/hex';
+} from '@panzerwar/hex';
 import {
   composeMap,
   lintBoard,
@@ -18,7 +18,7 @@ import {
   type BoardHexside,
   type HexTerrain,
   type MapHex,
-} from '@squadwar/terrain';
+} from '@panzerwar/terrain';
 import { BoardView } from '../board/BoardView';
 import type { BoardRenderer, PointerInfo } from '../board/renderer';
 import { drawHexOutline } from '../board/overlays';
@@ -35,7 +35,7 @@ type Tool =
   | { kind: 'sewer' }
   | { kind: 'side'; feature: 'wall' | 'hedge' | 'cliff' | 'paved' | 'dirt' };
 
-const blank = (): BoardDef => ({ format: 'squadwar-board@1', id: 'X', name: 'New board', kind: 'city', seed: 1, hexes: {}, hexsides: {} });
+const blank = (): BoardDef => ({ format: 'panzerwar-board@1', id: 'X', name: 'New board', kind: 'city', seed: 1, hexes: {}, hexsides: {} });
 
 export function EditorPage() {
   const [board, setBoard] = useState<BoardDef>(() => structuredClone(allBoards().A!));

@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
-import type { SideId } from '@squadwar/engine';
-import { DEFAULT_OPTIONS, leaderRating, OPTIONAL_RULES, parseScenario, type GameOptions, type Scenario, type UnitType, type VehicleType } from '@squadwar/engine';
+import type { SideId } from '@panzerwar/engine';
+import { DEFAULT_OPTIONS, leaderRating, OPTIONAL_RULES, parseScenario, type GameOptions, type Scenario, type UnitType, type VehicleType } from '@panzerwar/engine';
 import { allScenarios, customScenarios, registerScenario, removeScenario, rulesData, scenarioById } from '../game/scenarios';
 import { deleteGame, downloadSave, getGame, listGames, type GameSummary } from '../game/library';
 import { useReview } from '../game/review';
@@ -51,7 +51,7 @@ export function PlayPage() {
   const usesLlm = Object.values(controllers).includes('llm');
   const [options, setOptions] = useState<GameOptions>(() => {
     try {
-      return { ...DEFAULT_OPTIONS, ...(JSON.parse(localStorage.getItem('squadwar:options') ?? '{}') as GameOptions) };
+      return { ...DEFAULT_OPTIONS, ...(JSON.parse(localStorage.getItem('panzerwar:options') ?? '{}') as GameOptions) };
     } catch {
       return { ...DEFAULT_OPTIONS };
     }
@@ -215,7 +215,7 @@ export function PlayPage() {
                       const next = { ...options, [r.id]: e.target.checked };
                       setOptions(next);
                       try {
-                        localStorage.setItem('squadwar:options', JSON.stringify(next));
+                        localStorage.setItem('panzerwar:options', JSON.stringify(next));
                       } catch {
                         // ignore
                       }
@@ -289,7 +289,7 @@ export function PlayPage() {
                             Continue
                           </button>
                         )}
-                        <button className="btn tiny" onClick={() => withGame(g.id, (sv) => downloadSave(sv, `squadwar-${sv.scenario}-${g.id}.json`))}>
+                        <button className="btn tiny" onClick={() => withGame(g.id, (sv) => downloadSave(sv, `panzerwar-${sv.scenario}-${g.id}.json`))}>
                           Download
                         </button>
                         <button

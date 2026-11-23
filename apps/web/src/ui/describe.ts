@@ -1,5 +1,5 @@
-import { DIRECTIONS, DIRECTION_NAMES, hexsideKey, type HexKey } from '@squadwar/hex';
-import type { GameMap, HexTerrain } from '@squadwar/terrain';
+import { DIRECTIONS, DIRECTION_NAMES, hexsideKey, type HexKey } from '@panzerwar/hex';
+import type { GameMap, HexTerrain } from '@panzerwar/terrain';
 
 export const TERRAIN_NAMES: Record<HexTerrain, string> = {
   open: 'Open ground',

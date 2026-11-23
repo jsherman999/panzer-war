@@ -1,4 +1,4 @@
-import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@squadwar/hex';
+import { DIRECTIONS, hexKey, neighbor, parseHexKey, type HexKey } from '@panzerwar/hex';
 import {
   analyzeVehicleFire,
   enemiesIn,
@@ -13,7 +13,7 @@ import {
   type Ctx,
   type GameState,
   type VehicleFireRequest,
-} from '@squadwar/engine';
+} from '@panzerwar/engine';
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const FIRE = new Set(['prepFire', 'defensiveFire', 'advancingFire']);

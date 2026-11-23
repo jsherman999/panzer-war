@@ -1,5 +1,5 @@
-import type { GameMap } from '@squadwar/terrain';
-import type { LosResult } from '@squadwar/los';
+import type { GameMap } from '@panzerwar/terrain';
+import type { LosResult } from '@panzerwar/los';
 import { ProfileChart } from './ProfileChart';
 
 const level = (r: LosResult, which: 'from' | 'to') => {

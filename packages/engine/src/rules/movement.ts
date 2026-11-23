@@ -1,5 +1,5 @@
 /** Movement (§5, §6, §19) and weapon handling (§5.7, §17.8). */
-import type { HexKey } from '@squadwar/hex';
+import type { HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import {
   carried,

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { situation, type Rationale } from '@squadwar/bot';
-import { PHASE_NAMES, type Ctx, type GameState } from '@squadwar/engine';
+import { situation, type Rationale } from '@panzerwar/bot';
+import { PHASE_NAMES, type Ctx, type GameState } from '@panzerwar/engine';
 import { ICON } from '../battle/LogPanel';
 import type { LoggedEvent } from '../game/session';
 

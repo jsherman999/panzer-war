@@ -2,7 +2,7 @@
  * Night (§49): a visibility range rolled each game turn, gun flashes that give
  * firers away, and starshells that light up the ground around them.
  */
-import type { HexKey } from '@squadwar/hex';
+import type { HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import { roll2d6 } from '../rng';
 import { enemiesIn, hexLabel, isLeader, range, unitLabel } from '../queries';

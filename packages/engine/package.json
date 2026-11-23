@@ -1,5 +1,5 @@
 {
-  "name": "@squadwar/engine",
+  "name": "@panzerwar/engine",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,12 +9,12 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@squadwar/hex": "workspace:*",
-    "@squadwar/terrain": "workspace:*",
-    "@squadwar/los": "workspace:*",
+    "@panzerwar/hex": "workspace:*",
+    "@panzerwar/terrain": "workspace:*",
+    "@panzerwar/los": "workspace:*",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@squadwar/content": "workspace:*"
+    "@panzerwar/content": "workspace:*"
   }
 }

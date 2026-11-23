@@ -1,7 +1,7 @@
-import { DIRECTIONS, hexCorners, hexKey, hexsideEndpoints, hexsideHexes, hexToPixel, neighbor, parseHexKey, type Direction, type HexKey, type HexsideKey, type Vec2 } from '@squadwar/hex';
-import { exitHexes, inArc, type Vehicle } from '@squadwar/engine';
-import type { Rationale } from '@squadwar/bot';
-import type { Action, Ctx, GameEvent, GameState } from '@squadwar/engine';
+import { DIRECTIONS, hexCorners, hexKey, hexsideEndpoints, hexsideHexes, hexToPixel, neighbor, parseHexKey, type Direction, type HexKey, type HexsideKey, type Vec2 } from '@panzerwar/hex';
+import { exitHexes, inArc, type Vehicle } from '@panzerwar/engine';
+import type { Rationale } from '@panzerwar/bot';
+import type { Action, Ctx, GameEvent, GameState } from '@panzerwar/engine';
 import { hexFill, hexOutline, hexPolygon, type Pen, type Stroke } from '../draw/pen';
 import type { PathStep } from './pathing';
 

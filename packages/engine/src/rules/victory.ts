@@ -1,4 +1,4 @@
-import type { HexKey } from '@squadwar/hex';
+import type { HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import { allUnits, carried, hexLabel, isLeader, otherSide, unitLabel, unitsIn } from '../queries';
 import type { GameState, SideId } from '../types';

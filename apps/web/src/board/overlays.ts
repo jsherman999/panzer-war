@@ -1,5 +1,5 @@
 import type { Graphics } from 'pixi.js';
-import { hexCorners, type Hex } from '@squadwar/hex';
+import { hexCorners, type Hex } from '@panzerwar/hex';
 import { HEX_PX } from './palette';
 
 export function hexPoly(h: Hex, inset = 0): number[] {

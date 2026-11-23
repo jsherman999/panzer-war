@@ -6,7 +6,7 @@ export function TopBar({ title, narrowTitle, children }: { title: string; narrow
   return (
     <header className="topbar">
       <button className="topbar-brand stencil" onClick={() => go('')} title="Home">
-        Squad War
+        Panzer War
       </button>
       <span className={`topbar-title ${narrowTitle ? 'has-narrow' : ''}`}>
         <span className="tt-wide">{title}</span>

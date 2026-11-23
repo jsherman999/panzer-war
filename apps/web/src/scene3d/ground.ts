@@ -1,6 +1,6 @@
 /** Paints the ground texture for the 3D view: meadow, yards, fields, woods floor, roads, craters. */
-import { hashString, hexCorners, hexToPixel, inflatePolygon, mulberry32, type Vec2 } from '@squadwar/hex';
-import { mapGeometry, roadChains, type GameMap } from '@squadwar/terrain';
+import { hashString, hexCorners, hexToPixel, inflatePolygon, mulberry32, type Vec2 } from '@panzerwar/hex';
+import { mapGeometry, roadChains, type GameMap } from '@panzerwar/terrain';
 
 export function groundPpu(map: GameMap, max = 48): number {
   const w = map.bounds.x1 - map.bounds.x0;

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { hexToPixel } from '@squadwar/hex';
-import { composeMap, mapGeometry, parseBoard } from '@squadwar/terrain';
-import { rawBoards } from '@squadwar/content';
-import { checkLos } from '@squadwar/los';
+import { hexToPixel } from '@panzerwar/hex';
+import { composeMap, mapGeometry, parseBoard } from '@panzerwar/terrain';
+import { rawBoards } from '@panzerwar/content';
+import { checkLos } from '@panzerwar/los';
 import { buildingLevels, terrainHeight, TREE_TOP } from './heights';
 
 const map = composeMap([{ board: 'A', x: 0, y: 0 }], { A: parseBoard(rawBoards.A) });
@@ -10,7 +10,7 @@ const map = composeMap([{ board: 'A', x: 0, y: 0 }], { A: parseBoard(rawBoards.A
 describe('3D heights match the LOS rules', () => {
   it('ground at every hex centre is exactly the hex level', () => {
     const hills = composeMap([{ board: 'T', x: 0, y: 0 }], {
-      T: parseBoard({ format: 'squadwar-board@1', id: 'T', name: 't', kind: 'country', hexes: { K5: { lv: 1 }, K6: { lv: 2 }, L5: { lv: 3 } }, hexsides: {} }),
+      T: parseBoard({ format: 'panzerwar-board@1', id: 'T', name: 't', kind: 'country', hexes: { K5: { lv: 1 }, K6: { lv: 2 }, L5: { lv: 3 } }, hexsides: {} }),
     });
     for (const h of Object.values(hills.hexes)) expect(terrainHeight(hills, hexToPixel(h.hex))).toBeCloseTo(h.level, 9);
   });

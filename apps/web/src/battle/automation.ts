@@ -9,7 +9,7 @@ import {
   weaponType,
   type Ctx,
   type GameState,
-} from '@squadwar/engine';
+} from '@panzerwar/engine';
 
 /** Why Assisted mode may end the current phase for a human, or undefined if there is a decision to make. */
 export function autoSkipReason(ctx: Ctx, s: GameState): string | undefined {

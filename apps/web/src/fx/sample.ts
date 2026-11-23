@@ -3,7 +3,7 @@
  * flashes, sparks), dust puffs, labels, static lines and ghosts. Pure;
  * the 2D board and the 3D scene both draw these primitives.
  */
-import { mulberry32, type HexKey } from '@squadwar/hex';
+import { mulberry32, type HexKey } from '@panzerwar/hex';
 import { TONE_COLOR, type Cue, type Pt } from './timeline';
 
 export interface Streak {

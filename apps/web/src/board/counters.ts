@@ -4,8 +4,8 @@
  * side, carried weapons as tabs, status badges.
  */
 import { Container, Graphics, Text, TextStyle } from 'pixi.js';
-import { dirVector, hexToPixel, parseHexKey, type Direction, type HexKey } from '@squadwar/hex';
-import { leaderRating, vehicleType, weaponType, type Ctx, type GameState, type Nation, type Unit, type Vehicle } from '@squadwar/engine';
+import { dirVector, hexToPixel, parseHexKey, type Direction, type HexKey } from '@panzerwar/hex';
+import { leaderRating, vehicleType, weaponType, type Ctx, type GameState, type Nation, type Unit, type Vehicle } from '@panzerwar/engine';
 import { HEX_PX } from './palette';
 import { FIGURE_SPOTS, figureParts, poseFor, type FigPart } from './figure';
 

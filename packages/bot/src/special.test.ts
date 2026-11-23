@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyAction } from '@squadwar/engine';
+import { applyAction } from '@panzerwar/engine';
 import { blankState, hexOf, put, testCtx } from '../../engine/src/test/helpers';
 import { decide } from './bot';
 

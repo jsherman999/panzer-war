@@ -3,9 +3,9 @@
  * the model's stated goal and reason; they become the tutor notes stored
  * with the actions, so LLM games can be reviewed like bot games.
  */
-import type { HexKey } from '@squadwar/hex';
-import type { Rationale } from '@squadwar/bot';
-import { carried, FACING_NAMES, facingIndex, squadType, weaponType, type Action, type Ctx, type FireUnit, type GameEvent, type GameState } from '@squadwar/engine';
+import type { HexKey } from '@panzerwar/hex';
+import type { Rationale } from '@panzerwar/bot';
+import { carried, FACING_NAMES, facingIndex, squadType, weaponType, type Action, type Ctx, type FireUnit, type GameEvent, type GameState } from '@panzerwar/engine';
 import { hexId, hexKeyOf } from './serialize';
 
 export type OrderType =

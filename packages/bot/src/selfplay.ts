@@ -1,5 +1,5 @@
-import { rawBoards, rawRules, rawScenarios } from '@squadwar/content';
-import { parseBoard } from '@squadwar/terrain';
+import { rawBoards, rawRules, rawScenarios } from '@panzerwar/content';
+import { parseBoard } from '@panzerwar/terrain';
 import {
   DEFAULT_OPTIONS,
   allUnits,
@@ -13,7 +13,7 @@ import {
   type Ctx,
   type GameOptions,
   type GameState,
-} from '@squadwar/engine';
+} from '@panzerwar/engine';
 import { chooseAction } from './bot';
 
 export function scenarioCtx(index = 0): Ctx {

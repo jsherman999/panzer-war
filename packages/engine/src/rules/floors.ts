@@ -11,8 +11,8 @@
  * Games saved before the rule have no `floors` option and keep the earlier
  * reading, in which either floor counts, whichever gives a line of sight.
  */
-import { canBeUpper, type LosResult } from '@squadwar/los';
-import type { HexKey } from '@squadwar/hex';
+import { canBeUpper, type LosResult } from '@panzerwar/los';
+import type { HexKey } from '@panzerwar/hex';
 import type { Ctx } from '../ctx';
 import type { GameState, Unit } from '../types';
 

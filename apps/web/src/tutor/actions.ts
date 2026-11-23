@@ -1,5 +1,5 @@
-import type { HexKey } from '@squadwar/hex';
-import { FACING_NAMES, hexLabel, unitLabel, vehicleLabel, type Action, type Ctx, type GameState } from '@squadwar/engine';
+import type { HexKey } from '@panzerwar/hex';
+import { FACING_NAMES, hexLabel, unitLabel, vehicleLabel, type Action, type Ctx, type GameState } from '@panzerwar/engine';
 
 /** A short, plain description of an action, for lists. */
 export function actionSummary(ctx: Ctx, s: GameState, a: Action): string {

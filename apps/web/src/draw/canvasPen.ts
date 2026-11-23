@@ -1,4 +1,4 @@
-import type { Vec2 } from '@squadwar/hex';
+import type { Vec2 } from '@panzerwar/hex';
 import { HEX_PX } from '../board/palette';
 import type { Pen } from './pen';
 

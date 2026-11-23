@@ -5,10 +5,10 @@
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { hexCorners, hexKey, hexToPixel, parseHexKey, pixelToHex, type HexKey, type Vec2 } from '@squadwar/hex';
-import type { GameMap } from '@squadwar/terrain';
-import { canBeUpper, type LosResult } from '@squadwar/los';
-import type { Ctx, GameState } from '@squadwar/engine';
+import { hexCorners, hexKey, hexToPixel, parseHexKey, pixelToHex, type HexKey, type Vec2 } from '@panzerwar/hex';
+import type { GameMap } from '@panzerwar/terrain';
+import { canBeUpper, type LosResult } from '@panzerwar/los';
+import type { Ctx, GameState } from '@panzerwar/engine';
 import type { PointerInfo, RendererEvents } from '../board/renderer';
 import { HOLD_MS } from '../board/palette';
 import { canvasPen } from '../draw/canvasPen';
@@ -17,7 +17,7 @@ import type { FxFrame } from '../fx/sample';
 import { miniature } from './miniatures';
 import { counterTexture, labelTexture } from './counters3d';
 import { selectionRing, vehicleModel } from './vehicles3d';
-import { vehicleType } from '@squadwar/engine';
+import { vehicleType } from '@panzerwar/engine';
 import { Fx3D } from './fx3d';
 import { paintGround } from './ground';
 import { buildingLevels, EYE, LEVEL, terrainHeight } from './heights';

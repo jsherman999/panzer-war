@@ -5,7 +5,7 @@
  * counters: nationality colour, the soldier figures, the factors along the
  * bottom, support weapons as chips along the top.
  */
-import { leaderRating, type Nation, type UnitType, type VehicleType } from '@squadwar/engine';
+import { leaderRating, type Nation, type UnitType, type VehicleType } from '@panzerwar/engine';
 import { FIGURE_SPOTS, drawFigureCanvas, figureParts, poseFor } from './figure';
 
 export const FACE_COLORS: Record<Nation, { bg: string; ink: string }> = {

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { hexDistance, hexKey, neighbor, parseHexKey } from '@squadwar/hex';
+import { hexDistance, hexKey, neighbor, parseHexKey } from '@panzerwar/hex';
 import { BOARD_COLS, boardCells, cellFromPrinted, cellToGlobal, localId, parseLocalId, rotateCell } from './board';
 import { composeMap } from './map';
 import { mapGeometry } from './geometry';
 import type { BoardDef } from './schema';
 import { parseBoard } from './validate';
 
-const empty = (id: string): BoardDef => ({ format: 'squadwar-board@1', id, name: id, kind: 'city', hexes: {}, hexsides: {} });
+const empty = (id: string): BoardDef => ({ format: 'panzerwar-board@1', id, name: id, kind: 'city', hexes: {}, hexsides: {} });
 
 describe('board coordinates', () => {
   it('has 33 columns with 10 or 11 cells each', () => {

@@ -4,7 +4,7 @@
  * coordinates are map units (hex circumradius = 1); widths and radii are
  * in board pixels at zoom 1 (HEX_PX per map unit).
  */
-import { hexCorners, hexToPixel, type Hex, type Vec2 } from '@squadwar/hex';
+import { hexCorners, hexToPixel, type Hex, type Vec2 } from '@panzerwar/hex';
 
 export interface Stroke {
   readonly width: number;
