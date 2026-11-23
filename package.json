@@ -12,7 +12,6 @@
     "preview": "pnpm --filter @panzerwar/web preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "soak": "vitest run --config vitest.soak.config.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
