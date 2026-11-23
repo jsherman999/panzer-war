@@ -1,50 +1,45 @@
-# Squad War
+# Panzer War
 
-**Play it in your browser: https://jsherman999.github.io/squadleader/**
+A browser game of WWII platoon-level armored combat on the Western Front, 1944–45, built on the same engine, monorepo layout and UI approach as [Squad War](https://github.com/jsherman999/squadleader) (pure-TypeScript rules engine + hex library + scripted computer opponent + React/canvas UI). The rules follow *Panzer Leader*'s system (250 m hexes, six-minute turns, platoon/battery counters, odds-ratio CRT, direct/indirect fire, overrun, close assault, transport) on original boards and counters.
 
-A browser-only game of WWII squad-level tactical hex combat. It follows the mechanics of the classic 4th Edition squad-level rulebook, on original boards with original scenarios and art.
+![battle](docs/screenshots/battle.png)
 
-**Status:** milestones M0–M12 are built (release candidate). You can play the 12 scenarios (city and countryside, Eastern and Western Front, §1–63) and the 12 of the front-line series (the engagements of the classic scenario cards, Stalingrad 1942 to the Ardennes 1944, adapted to these boards), deal your own with Design Your Own, build them in the scenario editor, or carry one leader through a six-scenario campaign, hot-seat, against the scripted computer or an LLM, or watch the computer play itself with every move explained, on a 2D map, a 3D landscape (counters or miniatures) or both side by side, with the line-of-sight lab, the move planner, a unit's-eye view and the board editor. See [Progress](docs/PLAN.md#progress).
-
-## Getting started
+## Run it
 
 ```bash
+npm i -g pnpm   # or corepack enable
 pnpm install
 pnpm dev        # http://localhost:5173
-pnpm check      # lint, typecheck, tests
-pnpm soak       # long bot-vs-bot run (SOAK_GAMES=200)
-pnpm --filter @squadwar/content gen:boards   # regenerate board JSON from the layouts
+pnpm check      # lint + typecheck + tests
+./check.sh      # everything incl. production build and the Chromium smoke test
 ```
 
-Builds deploy to GitHub Pages from `main`. In the repository's Settings → Pages, set the source to "GitHub Actions".
+Without pnpm, the checked-in toolchain in `node_modules` works directly: `node_modules/.bin/vitest run`, `cd apps/web && ../../node_modules/.bin/vite`.
 
-| Document | What's in it |
+Browser smoke test (Playwright 1.65.0, Chromium): `cd e2e && npm i && node run.mjs` after `vite build`.
+
+## What's in it
+
+| Package | Contents |
 |---|---|
-| [docs/PLAN.md](docs/PLAN.md) | Full project plan: architecture, feature specs, milestones, testing, risks, decisions |
-| [docs/RULES_COVERAGE.md](docs/RULES_COVERAGE.md) | Every rulebook section (§1–63, optional rules, Game Set IV), mapped to an engine module and a milestone |
-| [docs/REFERENCE_TABLES.md](docs/REFERENCE_TABLES.md) | Complete rules data: both sides of the Quick Reference Data Card, the rulebook's embedded tables and the unit roster |
-| [docs/rulings.md](docs/rulings.md) | Interpretation calls the engine makes |
-| [docs/FRONT_LINE_SERIES.md](docs/FRONT_LINE_SERIES.md) | The front-line series: what each scenario adapts and how |
-| [docs/adr](docs/adr/README.md) | Architecture decision records |
+| `packages/hex` | Hex maths (flat-top, axial coords), geometry, seeded RNG (shared with Squad War) |
+| `packages/pl` | The game: unit/terrain/CRT data, geomorphic board generator (four 12×8 sections A–D → 24×16 map), line of sight, rules engine (`apply(state, action)`), 20 situations, computer opponent |
+| `apps/web` | React UI: scenario menu, canvas board (pan/zoom), battle panel with fire/overrun/assault previews, LOS lab, log, rules & tables page, autosave |
 
-## Features
+### Game features
+* **20 situations** (meeting engagements, ambushes, village fights, minefields, artillery duels, breakout, supply column, the full combined-arms game…) with objectives (★ VP) plus kill points.
+* **Sequence of play**: Combat (minefields → indirect fire ordered last turn → direct fire → new indirect orders) → Movement (incl. overruns, loading/unloading) → Close Assault; both players per turn; units turn face-up at the end of their owner's segment.
+* **Combat**: odds ratio rounded down, 1-2 … 6-1 CRT with N/D/X results, weapons effectiveness chart (A/H/I/M classes, half-range doubling, armored vs soft targets, towns as armored targets, `*` infantry range), high-ground halving and its exceptions, terrain die modifiers, spotting for woods/towns, scatter for unspotted indirect fire and per-unit division of indirect strength, overrun (+1 column, −2 die, exit hex, clear terrain only), close assault (−2, engineer+infantry bonus, Allied MG only with infantry), minefields (2-1), wrecks (max 3), stacking limit 4.
+* **Movement**: road rate ½ MP, slopes/hills/woods costs, streams (infantry roll 1–3, vehicles need a bridge), carriers (trucks, halftracks) with half/full-MA loading, passengers share fate with carriers.
+* **Play modes**: you vs the computer (either side), two-player hot-seat, or watch computer vs computer. Deterministic dice from a seed.
+* **LOS lab**: toggle LOS to see what the selected unit (or hovered hex) can see.
 
-- **Boards:** a zoomable top-down hex board in a printed-map style, plus a rotatable 3D landscape built from the same terrain data. Press `3` to switch between 2D, 3D and split.
-- **LOS Inspector:** pick two hexes to see the sight line, the exact obstruction, an elevation profile and a viewshed, in 2D or as a ray in 3D.
-- **Move Planner:** try moves with full movement-factor accounting and defensive-fire exposure, then revert or commit.
-- **Eyes:** press `E` to look from the selected unit's position. Enemy units show only where the rules give line of sight.
-- **AI vs AI tutor:** watch the computer play both sides, with the reasoning behind every move: the goal, the odds and rules it weighed, the options it rejected and a lesson. Finished games are saved to a library in the browser. **Review** steps through any saved game decision by decision, and you can take over either side from any point.
+### Not implemented (documented deviations)
+See [docs/rulings.md](docs/rulings.md): air phase / fighter-bombers / anti-aircraft, fortifications and blocks, smoke, opportunity fire, quick-time and the Macro Game are not modelled. Unit factors are reconstructed (the counter art isn't machine-readable) and tuned to the rulebook's worked examples. Forces are auto-deployed in setup zones rather than hand placed.
 
-- **Fire Director:** tracers, muzzle flashes, impacts and result labels play in 2D and 3D, with sound and a dice tray. Choose the battle speed or reduced motion under Effects. In Eyes view you see and hear incoming fire.
-- **LLM opponent:** set a side to "Computer (LLM)", then enter your own API key and choose Anthropic, OpenAI, Gemini, OpenRouter or a local model. It plays through the same rules, explains its orders, talks on the radio, and stays within your budget. The scripted bot plays offline and takes over whenever the model can't.
-- **Standing orders:** with Streamlined automation, your units fire on their own in Defensive Fire, following orders such as "fire at units moving in the open".
+## CI
 
-## Planned features
+The repository host rejects new `.github/workflows/*` files, so the workflow template is kept at [`docs/ci.yml.example`](docs/ci.yml.example). The repository owner must add it by hand at `.github/workflows/ci.yml` if CI is wanted.
 
-- **Fire Director, part 2:** shells, rockets and flames for the later weapons, and animated movement.
-- **POV Cam, part 2:** a vehicle's cupola or gunsight, and follow-move.
-- **Delegated automation:** let a helper play chosen phases for your side.
-
-## Stack
-
-TypeScript, React, Vite, PixiJS, three.js, Zod and Vitest. It deploys as a static site.
+## Sources
+Rules: *Panzer Leader* Rules, Errata, References rev 9a (attached). Original board and scenario content here are generated, not the published maps.

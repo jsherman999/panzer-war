@@ -262,3 +262,25 @@ describe('scenarios', () => {
     expect(play()).toBe(play());
   });
 });
+
+describe('invariants over many bot games', () => {
+  it('never breaks stacking, side-sharing or wreck limits', () => {
+    for (const [id, seed] of [['s19', 11], ['s10', 12], ['s15', 13], ['s06', 14], ['s18', 15]] as const) {
+      let s = newGame(id, seed);
+      let guard = 0;
+      while (!s.winner && guard++ < 80) {
+        s = botPlaySegment(s).state;
+        const byHex = new Map<string, Unit[]>();
+        for (const u of s.units) if (!u.loadedOn) byHex.set(hexKey(u.hex), [...(byHex.get(hexKey(u.hex)) ?? []), u]);
+        for (const [k, us] of byHex) {
+          const wr = s.wrecks[k] ?? 0;
+          expect(wr).toBeLessThanOrEqual(3);
+          expect(new Set(us.map((u) => u.side)).size).toBe(1);
+          expect(us.length + wr).toBeLessThanOrEqual(4);
+        }
+        for (const u of s.units) if (u.loadedOn) expect(s.units.some((c) => c.id === u.loadedOn)).toBe(true);
+      }
+      expect(s.winner).not.toBeNull();
+    }
+  });
+});
