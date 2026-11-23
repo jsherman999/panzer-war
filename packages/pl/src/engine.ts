@@ -9,7 +9,6 @@ import {
   neighbor,
   neighbors,
   isAdjacent,
-  oppositeDir,
 } from '@panzerwar/hex';
 import { CRT, TERRAIN, crtLookup, oddsColumn, ODDS_COLUMNS, unitType, type CrtResult, type Side, type UnitType } from './data';
 import { hasLos, info, onMap, hexLabel, type HexInfo } from './map';
@@ -88,7 +87,6 @@ export function canEnter(s: GameState, u: Unit, to: Hex): boolean {
   if (!ti) return false;
   const t = T(u);
   if (t.vehicle && (ti.t === 'stream' || ti.t === 'swamp') && !ti.bridge) return false;
-  if (!t.vehicle && ti.t === 'swamp' && false) return false;
   return true;
 }
 
@@ -103,7 +101,7 @@ export function reachable(s: GameState, u: Unit): Map<HexKey, Reach> {
   const start = hexKey(u.hex);
   const best = new Map<HexKey, Reach>([[start, { cost: 0, path: [] }]]);
   const frontier: HexKey[] = [start];
-  const stopAt = (k: HexKey) => k !== start && (s.mines[k] !== undefined || hexInfo(s, keyHex(k)).t === 'stream' && !T(u).vehicle && false);
+  const stopAt = (k: HexKey) => k !== start && s.mines[k] !== undefined;
   while (frontier.length) {
     frontier.sort((a, b) => best.get(a)!.cost - best.get(b)!.cost);
     const k = frontier.shift()!;
@@ -115,7 +113,7 @@ export function reachable(s: GameState, u: Unit): Map<HexKey, Reach> {
       if (!canEnter(s, u, n)) continue;
       if (enemiesAt(s, n, u.side).length) continue;
       if (stackCount(s, n) >= 4) continue; // may not enter or pass
-      let c = entryCost(s, u, h, n);
+      const c = entryCost(s, u, h, n);
       const nk = hexKey(n);
       let total = cur.cost + c;
       if (total > u.mp + 1e-9) {
@@ -149,19 +147,6 @@ export function canMove(s: GameState, u: Unit): boolean {
 }
 
 // ---- weapons effectiveness / odds -------------------------------------------
-export type TargetClass = 'armored' | 'soft';
-export function targetClassFor(s: GameState, targets: Unit[], attacker: UnitType | null): TargetClass {
-  if (!targets.length) return 'soft';
-  const town = hexInfo(s, targets[0]!.hex).t === 'town';
-  if (town) return 'armored';
-  const arm = targets.filter((t) => T(t).armored).length;
-  const soft = targets.length - arm;
-  if (arm > soft) return 'armored';
-  if (soft > arm) return 'soft';
-  void attacker;
-  return 'tie' as unknown as TargetClass; // resolved per attacker by caller
-}
-
 export interface FireCalc {
   ok: boolean;
   reason?: string;
@@ -371,7 +356,6 @@ export function apply(state: GameState, action: Action): Result {
       if (!hexEquals(p.hex, c.hex)) return fail('Passenger and carrier must share a hex.');
       if (cargoOf(s, c.id) || p.loadedOn) return fail('Carrier is full.');
       if (p.dispersed || c.dispersed || p.fired || c.fired || p.moved || p.rode) return fail('Passenger cannot load now.');
-      if (ct.cat === 'carrier' && ['mortar', 'gun', 'arty'].includes(pt.cat) === false && false) return fail('x');
       const heavy = !!pt.heavy;
       const cost = heavy ? ct.ma : Math.ceil(ct.ma / 2);
       if (c.mp < cost || c.moved && heavy) return fail('Carrier lacks movement points to load.');
@@ -595,7 +579,7 @@ function doOverrun(s: GameState, a: Extract<Action, { t: 'overrun' }>, events: G
   if (!defenders.length || defenders.some((d) => d.side === side)) return fail('Overrun needs an enemy-only target hex.');
   const ti = hexInfo(s, tgt);
   if (ti.t !== 'clear' || ti.bridge) return fail('Only units in clear terrain may be overrun.');
-  if (s.mines[hexKey(tgt)] !== undefined || (s.wrecks[hexKey(tgt)] ?? 0) > 0 && false) return fail('Units on minefields cannot be overrun.');
+  if (s.mines[hexKey(tgt)] !== undefined) return fail('Units on minefields cannot be overrun.');
   if (s.assaulted.includes(hexKey(tgt))) return fail('That stack has already been overrun this phase.');
   const anyArmored = defenders.some((d) => T(d).armored);
   let total = 0;

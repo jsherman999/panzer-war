@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hex, hexKey, offsetToHex } from '@panzerwar/hex';
+import { hexKey, offsetToHex } from '@panzerwar/hex';
 import { CRT, UNIT_LIST, crtLookup, oddsColumn } from './data';
 import { buildMap, hasLos, info } from './map';
 import { SCENARIOS, newGame } from './scenarios';

@@ -33,13 +33,10 @@ export interface Scenario {
 
 const W = { c0: 0, c1: 4, r0: 0, r1: 15 };
 const E = { c0: 19, c1: 23, r0: 0, r1: 15 };
-const N = { c0: 0, c1: 23, r0: 0, r1: 3 };
 const S = { c0: 0, c1: 23, r0: 12, r1: 15 };
 const CTR = { c0: 8, c1: 15, r0: 4, r1: 11 };
 const EW = { c0: 15, c1: 23, r0: 2, r1: 13 };
 const WW = { c0: 0, c1: 8, r0: 2, r1: 13 };
-const SE = { c0: 14, c1: 23, r0: 8, r1: 15 };
-const NW = { c0: 0, c1: 9, r0: 0, r1: 7 };
 const NE = { c0: 14, c1: 23, r0: 0, r1: 7 };
 const SW = { c0: 0, c1: 9, r0: 8, r1: 15 };
 
