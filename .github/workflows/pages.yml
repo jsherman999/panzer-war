@@ -31,6 +31,18 @@ jobs:
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
         run: pnpm build
+      - name: Record deployed revision and asset hashes for live game checks
+        working-directory: apps/web/dist
+        run: |
+          node --input-type=module <<'JS'
+          import { createHash } from 'node:crypto';
+          import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+          const files = ['index.html', ...readdirSync('assets')
+            .filter(name => /\.(js|css)$/.test(name)).map(name => 'assets/' + name)];
+          const sha256 = Object.fromEntries(files.map(file =>
+            [file, createHash('sha256').update(readFileSync(file)).digest('hex')]));
+          writeFileSync('build.json', JSON.stringify({ revision: process.env.GITHUB_SHA, sha256 }));
+          JS
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: apps/web/dist
