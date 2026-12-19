@@ -570,6 +570,7 @@ export function overrunExit(from: Hex, target: Hex): Hex | undefined {
 }
 function doOverrun(s: GameState, a: Extract<Action, { t: 'overrun' }>, events: GameEvent[], push: (e: GameEvent) => void): Result {
   const side = s.active;
+  if (new Set(a.unitIds).size !== a.unitIds.length) return fail('An attacker may only be selected once.');
   const us = a.unitIds.map((id) => s.units.find((u) => u.id === id && u.side === side));
   if (!us.length || us.some((u) => !u)) return fail('Unit not found.');
   const attackers = us as Unit[];
@@ -584,6 +585,7 @@ function doOverrun(s: GameState, a: Extract<Action, { t: 'overrun' }>, events: G
   const anyArmored = defenders.some((d) => T(d).armored);
   let total = 0;
   const moves: { u: Unit; exit: Hex }[] = [];
+  const exitCounts = new Map<HexKey, number>();
   for (const u of attackers) {
     const t = T(u);
     if (t.overrun === 'none') return fail(`${t.name} cannot overrun.`);
@@ -595,7 +597,13 @@ function doOverrun(s: GameState, a: Extract<Action, { t: 'overrun' }>, events: G
     if (!exit || !onMap(s.map, exit)) return fail('Exit hex is off the map.');
     if (enemiesAt(s, exit, side).length) return fail('The exit hex is enemy occupied.');
     if (!canEnter(s, u, exit)) return fail('Cannot exit into that terrain.');
-    if (stackCount(s, exit) >= 4) return fail('Exit hex is full.');
+    // Preserve the full-exit rule. For a shared exit, reserve each arrival
+    // after accounting for units leaving as part of the same overrun.
+    const occupied = stackCount(s, exit);
+    const key = hexKey(exit);
+    const count = exitCounts.get(key) ?? (occupied - attackers.filter((unit) => hexEquals(unit.hex, exit)).length);
+    if (occupied >= 4 || count >= 4) return fail('Exit hex is full.');
+    exitCounts.set(key, count + 1);
     const ci = entryCost(s, u, u.hex, tgt, false);
     const ci2 = hexInfo(s, tgt).road && hexInfo(s, exit).road ? Math.min(ci, 1) : ci;
     const cost = (hexInfo(s, tgt).road ? 1 : ci2) + (hexInfo(s, exit).road && hexInfo(s, tgt).road ? 1 : entryCost(s, u, tgt, exit, false));

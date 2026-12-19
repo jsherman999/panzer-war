@@ -3,7 +3,7 @@ import { hexKey, offsetToHex } from '@panzerwar/hex';
 import { CRT, UNIT_LIST, crtLookup, oddsColumn } from './data';
 import { buildMap, hasLos, info } from './map';
 import { SCENARIOS, newGame } from './scenarios';
-import { apply, currentScore, directAS, rollDie, unitsAt } from './engine';
+import { apply, currentScore, directAS, rollDie, stackCount, unitsAt } from './engine';
 import { botPlaySegment } from './bot';
 import type { GameState, Unit } from './types';
 
@@ -130,6 +130,54 @@ describe('combat rules', () => {
     const t1b = r.state.units.find((u) => u.id === t1.id)!;
     expect(t1b.hex.q).toBe(6);
     expect(t1b.mp).toBe(0);
+  });
+  it('checks all arrivals at a shared overrun exit, including wrecks, before combat', () => {
+    const s = blank();
+    s.active = 'allied';
+    s.phase = 'movement';
+    const tanks = [put(s, 'allied', 'a-m475', 4, 5), put(s, 'allied', 'a-m475', 4, 5)];
+    for (const tank of tanks) tank.mp = 12;
+    const target = put(s, 'german', 'g-mg', 5, 5).hex;
+    const exit = put(s, 'allied', 'a-inf', 6, 4).hex;
+    s.wrecks[hexKey(exit)] = 2;
+    const action = { t: 'overrun', unitIds: tanks.map((t) => t.id), target } as const;
+    const before = structuredClone(s);
+    expect(apply(s, action)).toEqual({ ok: false, error: 'Exit hex is full.' });
+    expect(s).toEqual(before);
+
+    s.wrecks[hexKey(exit)] = 1;
+    const result = apply(s, action);
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(stackCount(result.state, exit)).toBe(4);
+  });
+  it('rejects a repeated attacker in a group overrun', () => {
+    const s = blank();
+    s.active = 'allied';
+    s.phase = 'movement';
+    const tank = put(s, 'allied', 'a-m475', 4, 5);
+    tank.mp = 12;
+    const target = put(s, 'german', 'g-mg', 5, 5).hex;
+    expect(apply(s, { t: 'overrun', unitIds: [tank.id, tank.id], target }).ok).toBe(false);
+  });
+  it('counts units leaving an overrun exit in the same action, in either order', () => {
+    const s = blank();
+    s.active = 'allied';
+    s.phase = 'movement';
+    const target = put(s, 'german', 'g-mg', 5, 5).hex;
+    const left = [put(s, 'allied', 'a-m475', 4, 5), put(s, 'allied', 'a-m475', 4, 5)];
+    const right = put(s, 'allied', 'a-m475', 6, 4);
+    for (const tank of [...left, right]) tank.mp = 12;
+    put(s, 'allied', 'a-inf', 6, 4);
+    put(s, 'allied', 'a-inf', 6, 4);
+    for (const tanks of [[...left, right], [right, ...left]]) {
+      const result = apply(s, { t: 'overrun', unitIds: tanks.map((t) => t.id), target });
+      expect(result.ok).toBe(true);
+      if (result.ok) expect(stackCount(result.state, right.hex)).toBe(4);
+    }
+    // An exit that is already full remains off limits.
+    put(s, 'allied', 'a-inf', 6, 4);
+    const ids = [left[0]!.id, right.id];
+    expect(apply(s, { t: 'overrun', unitIds: ids, target }).ok).toBe(false);
   });
   it('overrun refused against woods', () => {
     const s = blank();
@@ -264,6 +312,21 @@ describe('scenarios', () => {
 });
 
 describe('invariants over many bot games', () => {
+  it.each([71632, 71634])('keeps every overrun exit legal in Race for the Crossroads, seed %i', (seed) => {
+    let s = newGame('s07', seed);
+    for (let i = 0; !s.winner && i < 2 * s.maxTurns; i++) {
+      // Check immediately, before later moves in the same segment can hide an overstack.
+      for (const action of botPlaySegment(s).actions) {
+        const result = apply(s, action);
+        if (!result.ok) throw new Error(result.error);
+        s = result.state;
+        if (action.t === 'overrun') {
+          for (const u of s.units) expect(stackCount(s, u.hex)).toBeLessThanOrEqual(4);
+        }
+      }
+    }
+    expect(s.winner).not.toBeNull();
+  });
   it('never breaks stacking, side-sharing or wreck limits', () => {
     for (const [id, seed] of [['s19', 11], ['s10', 12], ['s15', 13], ['s06', 14], ['s18', 15]] as const) {
       let s = newGame(id, seed);
