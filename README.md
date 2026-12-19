@@ -1,5 +1,7 @@
 # Panzer War
 
+[Play Panzer War in your browser](https://jsherman999.github.io/panzer-war/)
+
 A browser game of WWII platoon-level armored combat on the Western Front, 1944–45, built on the same engine, monorepo layout and UI approach as [Squad War](https://github.com/jsherman999/squadleader) (pure-TypeScript rules engine + hex library + scripted computer opponent + React/canvas UI). The rules follow *Panzer Leader*'s system (250 m hexes, six-minute turns, platoon/battery counters, odds-ratio CRT, direct/indirect fire, overrun, close assault, transport) on original boards and counters.
 
 ![battle](docs/screenshots/battle.png)
@@ -13,8 +15,6 @@ pnpm dev        # http://localhost:5173
 pnpm check      # lint + typecheck + tests
 ./check.sh      # everything incl. production build and the Chromium smoke test
 ```
-
-Without pnpm, the checked-in toolchain in `node_modules` works directly: `node_modules/.bin/vitest run`, `cd apps/web && ../../node_modules/.bin/vite`.
 
 Browser smoke test (Playwright 1.65.0, Chromium): `cd e2e && npm i && node run.mjs` after `vite build`.
 
@@ -37,9 +37,9 @@ Browser smoke test (Playwright 1.65.0, Chromium): `cd e2e && npm i && node run.m
 ### Not implemented (documented deviations)
 See [docs/rulings.md](docs/rulings.md): air phase / fighter-bombers / anti-aircraft, fortifications and blocks, smoke, opportunity fire, quick-time and the Macro Game are not modelled. Unit factors are reconstructed (the counter art isn't machine-readable) and tuned to the rulebook's worked examples. Forces are auto-deployed in setup zones rather than hand placed.
 
-## CI
+## GitHub Pages
 
-The repository host rejects new `.github/workflows/*` files, so the workflow template is kept at [`docs/ci.yml.example`](docs/ci.yml.example). The repository owner must add it by hand at `.github/workflows/ci.yml` if CI is wanted.
+The [Pages workflow](.github/workflows/pages.yml) runs lint, type checking and tests on every push to `main`. After those pass, it builds the game with `BASE_PATH=/panzer-war/` and publishes `apps/web/dist`. To redeploy the same commit, run **Deploy Panzer War to GitHub Pages** from the Actions tab on `main`.
 
 ## Sources
 Rules: *Panzer Leader* Rules, Errata, References rev 9a (attached). Original board and scenario content here are generated, not the published maps.
